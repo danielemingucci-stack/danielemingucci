@@ -1,0 +1,237 @@
+---
+layout: null
+lang: en
+permalink: /en/libri/
+---
+{%- assign en_scritti = site.en | where_exp: "p", "p.categories contains 'scritti'" | sort: "date" | reverse -%}
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Daniele Mingucci — Books</title>
+<meta name="description" content="Daniele Mingucci&#x27;s books: published novels, free ePub books and novels in progress.">
+<meta property="og:title" content="Daniele Mingucci — Books">
+<meta property="og:description" content="Daniele Mingucci&#x27;s books: published novels, free ePub books and novels in progress.">
+<meta property="og:image" content="https://www.danielemingucci.com/img/boat.jpg">
+<meta name="theme-color" content="#121212">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&amp;family=Jost:wght@400;500&amp;display=swap">
+<style>
+body{margin:0;background:#121212}
+a{color:#F7F7F5}a:hover{color:#FFFFFF}
+
+html{scroll-behavior:smooth}
+img{display:block}
+a img{transition:transform 1.4s cubic-bezier(.2,.7,.2,1),filter 1.4s}
+a:hover img{transform:scale(1.035)}
+a[style*="height: 620px"]:hover img{filter:grayscale(1) contrast(1.05) brightness(0.95) !important}
+a[style*="height: 620px"] svg{transition:opacity 1.2s}
+a[style*="height: 620px"]:hover svg{opacity:1}
+@media (max-width:760px){
+  h1{font-size:72px !important}
+  h1 svg{width:140px !important;height:140px !important}
+  h2{font-size:44px !important}
+  a[style*="height: 620px"]{height:420px !important}
+  a[aria-label="Il quinto elemento"][style*="height: 620px"]{height:240px !important}
+  section[style*="min-height: 820px"]{min-height:600px !important}
+  span[style*="font-size: 88px"]{font-size:48px !important}
+  span[style*="font-size: 52px"],a[style*="font-size: 72px"]{font-size:36px !important}
+  img[style*="height: 640px"],img[style*="height: 620px"],img[style*="height: 600px"],img[style*="height: 520px"]{height:360px !important}
+  div[style*="height: 640px"]{height:auto !important}
+  div[style*="height: 640px"]>*{min-height:240px}
+}
+@media (prefers-reduced-motion:reduce){a img{transition:none}a:hover img{transform:none}}
+</style>
+{% include canonico.html %}
+{% include statistiche.html %}
+<style id="menu-stretto">@media (max-width:440px){nav a[aria-label],nav a[data-menu]{padding-left:6px !important;padding-right:6px !important}nav a[data-menu],nav a[data-lingua]{margin-left:2px !important;letter-spacing:.14em !important}nav a[data-lingua]{padding-left:8px !important;padding-right:4px !important}}</style>
+<link rel="alternate" hreflang="it" href="https://www.danielemingucci.com/libri/">
+<link rel="alternate" hreflang="en" href="https://www.danielemingucci.com/en/libri/">
+<link rel="alternate" hreflang="x-default" href="https://www.danielemingucci.com/libri/">
+<style>
+.lb-form .lb-riga{display:flex;flex-wrap:wrap;gap:0 32px}
+.lb-form .lb-riga label{flex:1 1 220px;min-width:0;margin:0 0 24px}
+.lb-form .lb-riga span{display:block;margin:0 0 4px;font-size:12px;letter-spacing:.24em;text-transform:uppercase;color:#57564F}
+.lb-form input[type=text],.lb-form input[type=email]{width:100%;box-sizing:border-box;padding:10px 0;border:0;border-bottom:1px solid #A3A29E;border-radius:0;background:transparent;color:#121212;font:400 16px Jost,sans-serif}
+.lb-form input:focus{outline:none;border-bottom-color:#B8925A}
+.lb-form [aria-invalid=true]{border-bottom-color:#B3261E}
+.lb-scelte[hidden]{display:none}
+.lb-scelte{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 24px}
+.lb-sc{position:relative;cursor:pointer}.lb-sc input{position:absolute;opacity:0;inset:0;margin:0;cursor:pointer}
+.lb-sc span{display:block;padding:9px 16px;border:1px solid #A3A29E;border-radius:999px;font-size:14px;color:#57564F}
+.lb-sc input:checked+span{background:#121212;border-color:#121212;color:#F7F7F5}
+.lb-sc input:focus-visible+span{outline:2px solid #B8925A;outline-offset:2px}
+.lb-consenso{display:flex;gap:10px;align-items:flex-start;margin:0 0 24px;font-size:13px;line-height:1.6;color:#57564F}
+.lb-consenso input{margin-top:4px}.lb-consenso a{color:#121212}
+.lb-esca{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.lb-form button{padding:14px 0;border:0;border-bottom:1px solid #B8925A;background:transparent;color:#121212;font:400 13px Jost,sans-serif;letter-spacing:.18em;text-transform:uppercase;cursor:pointer}
+.lb-esito{margin:16px 0 0;min-height:1.5em;font-size:15px;color:#57564F}
+@media (max-width:760px){section h2.lb-eti{font-size:12px !important}section h1{font-size:72px !important}article img{width:110px !important}article h2,article h3{font-size:30px !important}article>div{flex-basis:0 !important;flex-grow:1 !important}}
+</style>
+</head>
+<body>
+<div style="background: #121212; color: #F7F7F5; font-family: Jost, sans-serif; font-size: 16px; min-height: 100vh">
+
+<header style="max-width: 1360px; margin: 0 auto; padding: 28px 24px; display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 16px">
+  <a href="/en/" style="text-decoration: none; color: #F7F7F5; font-family: 'Cormorant Garamond', serif; font-size: 26px; font-weight: 500; letter-spacing: 0.02em">Daniele Mingucci</a>
+  <nav aria-label="Worlds" style="display: flex; flex-wrap: wrap; gap: 4px 6px; align-items: center">
+    <a href="/en/acqua.html" style="padding: 12px 10px; text-decoration: none; color: #A3A29E" aria-label="Water"><svg aria-hidden="true" viewBox="0 0 100 100" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" style="display: block; "><polygon points="10,18 90,18 50,88" vector-effect="non-scaling-stroke"></polygon></svg></a>
+    <a href="/en/terra.html" style="padding: 12px 10px; text-decoration: none; color: #A3A29E" aria-label="Earth"><svg aria-hidden="true" viewBox="0 0 100 100" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" style="display: block; "><polygon points="10,18 90,18 50,88" vector-effect="non-scaling-stroke"></polygon><line x1="23.7" y1="42" x2="76.3" y2="42" vector-effect="non-scaling-stroke"></line></svg></a>
+    <a href="/en/aria.html" style="padding: 12px 10px; text-decoration: none; color: #A3A29E" aria-label="Air"><svg aria-hidden="true" viewBox="0 0 100 100" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" style="display: block; "><polygon points="50,12 90,82 10,82" vector-effect="non-scaling-stroke"></polygon><line x1="23.7" y1="58" x2="76.3" y2="58" vector-effect="non-scaling-stroke"></line></svg></a>
+    <a href="/en/fuoco.html" style="padding: 12px 10px; text-decoration: none; color: #A3A29E" aria-label="Fire"><svg aria-hidden="true" viewBox="0 0 100 100" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" style="display: block; "><polygon points="50,12 90,82 10,82" vector-effect="non-scaling-stroke"></polygon></svg></a>
+    <a href="/en/quinto.html" style="padding: 12px 10px; text-decoration: none; color: #A3A29E" aria-label="The fifth element"><svg aria-hidden="true" viewBox="0 0 100 100" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" style="display: block; "><circle cx="38" cy="50" r="24" vector-effect="non-scaling-stroke"></circle><circle cx="62" cy="50" r="24" vector-effect="non-scaling-stroke"></circle></svg></a>
+  <a href="/en/curriculum/" data-menu style="padding: 12px 10px; margin-left: 6px; text-decoration: none; color: #A3A29E; font-size: 12px; letter-spacing: 0.2em; text-transform: uppercase">Profile</a>
+  <a href="/libri/" data-lingua hreflang="it" lang="it" aria-label="Italiano" style="padding: 12px 10px; margin-left: 6px; text-decoration: none; color: #A3A29E; font-size: 12px; letter-spacing: 0.2em; text-transform: uppercase">IT</a>
+  </nav>
+</header>
+
+<section style="max-width: 1360px; margin: 0 auto; padding: 48px 24px 96px">
+  <h1 style="margin: 0; font-family: 'Cormorant Garamond', serif; font-weight: 300; font-size: 132px; line-height: 0.95">Books</h1>
+  <p style="margin: 32px 0 0; max-width: 620px; font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: 28px; line-height: 1.4; color: #D4D3CF">Storytelling is serious business. Here are the books: the ones that are out, the ones you can have for free and the ones on their way.</p>
+</section>
+<section aria-label="Published" style="background: #F7F7F5; color: #121212">
+  <div style="max-width: 1360px; margin: 0 auto; padding: 96px 24px">
+    <h2 class="lb-eti" style="margin: 0 0 32px; font-size: 12px; font-weight: 500; letter-spacing: 0.32em; text-transform: uppercase; color: #B8925A">Published</h2>
+    <div style="display: flex; flex-wrap: wrap; gap: 56px">
+    <article style="flex: 1 1 320px; min-width: 0; display: flex; gap: 28px; align-items: flex-start">
+      <img src="/img/libri/book2.jpg" alt="Cover of L&#x27;amore può attendere" style="width: 160px; flex: none; height: auto; box-shadow: 0 20px 40px rgba(18,18,18,0.25)">
+      <div style="min-width: 0"><h2 style="margin: 0; font-family: 'Cormorant Garamond', serif; font-weight: 400; font-size: 40px; line-height: 1.05">L&#x27;amore può attendere</h2>
+      <p style="margin: 12px 0 28px; font-size: 15px; color: #57564F">Published by NFC Edizioni. In Italian.</p>
+      <a href="https://www.amazon.it/Lamore-pu%C3%B2-attendere-Daniele-Mingucci/dp/8867265423/" target="_blank" rel="noopener" style="padding: 14px 0; border-bottom: 1px solid #121212; text-decoration: none; color: #121212; font-size: 13px; letter-spacing: 0.18em; text-transform: uppercase">Buy on Amazon →</a></div>
+    </article>
+    <article style="flex: 1 1 320px; min-width: 0; display: flex; gap: 28px; align-items: flex-start">
+      <img src="/img/libri/book4.jpg" alt="Cover of Fortune - anonima startup" style="width: 160px; flex: none; height: auto; box-shadow: 0 20px 40px rgba(18,18,18,0.25)">
+      <div style="min-width: 0"><h2 style="margin: 0; font-family: 'Cormorant Garamond', serif; font-weight: 400; font-size: 40px; line-height: 1.05">Fortune - anonima startup</h2>
+      <p style="margin: 12px 0 28px; font-size: 15px; color: #57564F">Published by Guaraldi Lab. In Italian.</p>
+      <a href="https://www.amazon.it/Fortune-anonima-startupper-incastri-perfezione/dp/8869272222/" target="_blank" rel="noopener" style="padding: 14px 0; border-bottom: 1px solid #121212; text-decoration: none; color: #121212; font-size: 13px; letter-spacing: 0.18em; text-transform: uppercase">Buy on Amazon →</a></div>
+    </article>
+    </div>
+  </div>
+</section>
+<section aria-label="Free, as ePub" style="background: #F7F7F5; color: #121212; border-top: 1px solid #D4D3CF">
+  <div style="max-width: 1360px; margin: 0 auto; padding: 96px 24px">
+    <h2 class="lb-eti" style="margin: 0 0 32px; font-size: 12px; font-weight: 500; letter-spacing: 0.32em; text-transform: uppercase; color: #B8925A">Free, as ePub</h2>
+    <div style="display: flex; flex-wrap: wrap; gap: 48px 56px">
+    <article style="flex: 1 1 300px; min-width: 0; padding-top: 24px; border-top: 1px solid #D4D3CF">
+      <h3 style="margin: 0; font-family: 'Cormorant Garamond', serif; font-weight: 400; font-size: 40px; line-height: 1.05">Attitude branding</h3>
+      <p style="margin: 6px 0 0; font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: 20px; color: #57564F">The book</p>
+      <p style="margin: 16px 0 28px; font-size: 15px; line-height: 1.7; color: #57564F">ePub or PDF, free. Coming to Amazon.</p>
+      <a href="https://www.mng-crea.com/attitude-branding.html" style="padding: 14px 0; border-bottom: 1px solid #121212; text-decoration: none; color: #121212; font-size: 13px; letter-spacing: 0.18em; text-transform: uppercase">Go to the book →</a>
+    </article>
+    <article style="flex: 1 1 300px; min-width: 0; padding-top: 24px; border-top: 1px solid #D4D3CF">
+      <h3 style="margin: 0; font-family: 'Cormorant Garamond', serif; font-weight: 400; font-size: 40px; line-height: 1.05">Traspality</h3>
+      <p style="margin: 6px 0 0; font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: 20px; color: #57564F">The book</p>
+      <p style="margin: 16px 0 28px; font-size: 15px; line-height: 1.7; color: #57564F">Paperback on Amazon. The ePub is free from the website.</p>
+      <a href="https://www.mng-crea.com/progetti/traspality.html#ebook" style="padding: 14px 0; border-bottom: 1px solid #121212; text-decoration: none; color: #121212; font-size: 13px; letter-spacing: 0.18em; text-transform: uppercase">Ask for the ePub →</a>
+    </article>
+    <article style="flex: 1 1 420px; min-width: 0; padding-top: 24px; border-top: 1px solid #D4D3CF">
+      <h3 style="margin: 0; font-family: 'Cormorant Garamond', serif; font-weight: 400; font-size: 40px; line-height: 1.05">Short stories</h3>
+      <p style="margin: 6px 0 0; font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: 20px; color: #57564F">Short, to read wherever you like</p>
+      <p style="margin: 16px 0 32px; font-size: 15px; line-height: 1.7; color: #57564F">I&#x27;m preparing a paperback edition for Amazon. In the meantime the ePubs are free.</p>
+      <form class="lb-form" novalidate data-oggetto="Short stories ePub request" data-ok="Received, thank you. I&#x27;ll send you the stories as soon as I can.">
+      <h3 style="margin: 0; font-family: 'Cormorant Garamond', serif; font-weight: 400; font-size: 34px">Get the short stories</h3>
+      <p style="margin: 8px 0 24px; font-size: 15px; line-height: 1.7; color: #57564F">Name and email, and I&#x27;ll send them to you.</p>
+      <div class="lb-riga"><label><span>Name</span><input name="nome" type="text" autocomplete="name" required></label>
+      <label><span>Email</span><input name="email" type="email" inputmode="email" autocomplete="email" required></label></div>
+      <div class="lb-scelte" hidden><label class="lb-sc"><input type="checkbox" name="scelta" value="Short stories (ePub)" checked><span>Short stories (ePub)</span></label></div>
+      <label class="lb-consenso"><input type="checkbox" name="consenso"><span>I agree to receive the book by email and to be contacted about it. Your details are used only for this and never passed on. <a href="https://www.mng-crea.com/privacy.html">Privacy</a></span></label>
+      <label class="lb-esca" aria-hidden="true">Non compilare <input type="text" name="sito" tabindex="-1" autocomplete="off"></label>
+      <button type="submit">Send</button>
+      <p class="lb-esito" role="status" aria-live="polite"></p>
+    </form>
+    </article>
+    </div>
+  </div>
+</section>
+<section aria-label="In progress" style="max-width: 1360px; margin: 0 auto; padding: 96px 24px 40px">
+  <h2 class="lb-eti" style="margin: 0 0 32px; font-size: 12px; font-weight: 500; letter-spacing: 0.32em; text-transform: uppercase; color: #B8925A">In progress</h2>
+  <article style="display: flex; flex-wrap: wrap; gap: 32px 56px; align-items: flex-start; padding: 56px 0; border-bottom: 1px solid #2A2A28">
+    <img src="/img/libri/book1.png" alt="Cover of ... di Dante" style="width: 200px; flex: none; height: auto">
+    <div style="flex: 1 1 420px; min-width: 0">
+      <h3 style="margin: 0; font-family: 'Cormorant Garamond', serif; font-weight: 300; font-size: 52px; line-height: 1.05">... di Dante</h3>
+      <p style="margin: 10px 0 0; font-size: 13px; letter-spacing: 0.12em; color: #B8925A">Novel, 2026 · 512,000 characters</p>
+      <p style="margin: 20px 0 0; max-width: 680px; font-size: 17px; line-height: 1.75; color: #D4D3CF">This one means a lot to me: it&#x27;s a love story. Three love stories, four... I&#x27;m testing myself as a writer, and I&#x27;m polishing it more than I ever have. I wanted to finish it all in August 2026, but that damned boat :))) I&#x27;m not revealing the title yet, it&#x27;s too good.</p>
+    </div>
+  </article>
+  <article style="display: flex; flex-wrap: wrap; gap: 32px 56px; align-items: flex-start; padding: 56px 0; border-bottom: 1px solid #2A2A28">
+    <img src="/img/libri/book3.png" alt="Cover of Fortune 2 - time issue" style="width: 200px; flex: none; height: auto">
+    <div style="flex: 1 1 420px; min-width: 0">
+      <h3 style="margin: 0; font-family: 'Cormorant Garamond', serif; font-weight: 300; font-size: 52px; line-height: 1.05">Fortune 2 - time issue</h3>
+      <p style="margin: 10px 0 0; font-size: 13px; letter-spacing: 0.12em; color: #B8925A">Novel, 2024 · 625,000 characters</p>
+      <p style="margin: 20px 0 0; max-width: 680px; font-size: 17px; line-height: 1.75; color: #D4D3CF">It&#x27;s Fortune, part two. A whole other story. I changed style: present tense. I hope I&#x27;ve improved. I think it&#x27;s ready to publish, but Guaraldi Lab is gone, and so is Mario, my first publisher. It stays in the cellar for a while, then we&#x27;ll see. It probably needs another revision. Oh... according to AI, the startup in it could actually be done. I&#x27;m tempted...</p>
+    </div>
+  </article>
+  <article style="display: flex; flex-wrap: wrap; gap: 32px 56px; align-items: flex-start; padding: 56px 0; border-bottom: 1px solid #2A2A28">
+    <img src="/img/libri/book5.png" alt="Cover of Beach - D&#x27;estate al..." style="width: 200px; flex: none; height: auto">
+    <div style="flex: 1 1 420px; min-width: 0">
+      <h3 style="margin: 0; font-family: 'Cormorant Garamond', serif; font-weight: 300; font-size: 52px; line-height: 1.05">Beach - D&#x27;estate al...</h3>
+      <p style="margin: 10px 0 0; font-size: 13px; letter-spacing: 0.12em; color: #B8925A">Novel, 2019 · 340,000 characters</p>
+      <p style="margin: 20px 0 0; max-width: 680px; font-size: 17px; line-height: 1.75; color: #D4D3CF">The client had me write it and then didn&#x27;t want to publish it. And it rocks... Sooner or later I&#x27;ll publish it anyway, maybe after another polish. It tells how beach volleyball came to Europe. A fictionalised story built on several timelines, in search of a buried treasure and of the secret - a beautiful one - of an untameable creative energy. Maybe the client didn&#x27;t deserve it... but my mum says it&#x27;s wonderful :).</p>
+    </div>
+  </article>
+  <article style="display: flex; flex-wrap: wrap; gap: 32px 56px; align-items: flex-start; padding: 56px 0; border-bottom: 1px solid #2A2A28">
+    <img src="/img/libri/book6.png" alt="Cover of Dei talenti perduti" style="width: 200px; flex: none; height: auto">
+    <div style="flex: 1 1 420px; min-width: 0">
+      <h3 style="margin: 0; font-family: 'Cormorant Garamond', serif; font-weight: 300; font-size: 52px; line-height: 1.05">Dei talenti perduti</h3>
+      <p style="margin: 10px 0 0; font-size: 13px; letter-spacing: 0.12em; color: #B8925A">Novel, 2020 · 265,000 characters</p>
+      <p style="margin: 20px 0 0; max-width: 680px; font-size: 17px; line-height: 1.75; color: #D4D3CF">A strange, dark story. Of rebirth. It&#x27;s been in draft for a while; it was called &quot;Il bar dei talenti perduti&quot; but that&#x27;s too close to other titles. I still need to think about it. According to Gemini and Claude it&#x27;s my best, but I haven&#x27;t prepared it for publication yet. I&#x27;m waiting a little longer, it&#x27;s there. The villain is a friend of mine, he has his name. The hero was a friend of mine; we fell out, he told me loads of lies. In fact it went exactly the other way round...</p>
+    </div>
+  </article>
+</section>
+<section style="background: #F7F7F5; color: #121212">
+  <div style="max-width: 860px; margin: 0 auto; padding: 88px 24px">
+    <form class="lb-form" novalidate data-oggetto="Pre-order / novel information" data-ok="Received, thank you. I&#x27;ll write as soon as there&#x27;s news.">
+      <h3 style="margin: 0; font-family: 'Cormorant Garamond', serif; font-weight: 400; font-size: 34px">Tell me when it comes out</h3>
+      <p style="margin: 8px 0 24px; font-size: 15px; line-height: 1.7; color: #57564F">Tell me which novel you&#x27;re interested in: I&#x27;ll write as soon as there&#x27;s news, and if you like you can reserve a copy.</p>
+      <div class="lb-riga"><label><span>Name</span><input name="nome" type="text" autocomplete="name" required></label>
+      <label><span>Email</span><input name="email" type="email" inputmode="email" autocomplete="email" required></label></div>
+      <div class="lb-scelte"><label class="lb-sc"><input type="checkbox" name="scelta" value="... di Dante"><span>... di Dante</span></label><label class="lb-sc"><input type="checkbox" name="scelta" value="Fortune 2 - time issue"><span>Fortune 2 - time issue</span></label><label class="lb-sc"><input type="checkbox" name="scelta" value="Beach - D&#x27;estate al..."><span>Beach - D&#x27;estate al...</span></label><label class="lb-sc"><input type="checkbox" name="scelta" value="Dei talenti perduti"><span>Dei talenti perduti</span></label></div>
+      <label class="lb-consenso"><input type="checkbox" name="consenso"><span>I agree to receive updates about these books. Your details are used only for this and never passed on. <a href="https://www.mng-crea.com/privacy.html">Privacy</a></span></label>
+      <label class="lb-esca" aria-hidden="true">Non compilare <input type="text" name="sito" tabindex="-1" autocomplete="off"></label>
+      <button type="submit">Send</button>
+      <p class="lb-esito" role="status" aria-live="polite"></p>
+    </form>
+  </div>
+</section>
+
+<script>
+(function(){
+  var KEY="{{ site.contatti.web3forms_key }}";
+  var T={scelta:'Choose at least one.',consenso:'Consent is needed so I can write to you.',posta:'Your email app will open with the message ready: just press send.',invio:'Sending…',errore:'Something went wrong. Please try again.',nota:'(Consent given to receive the file / updates about this.)',l_nome:'Name',l_email:'Email',l_voci:'Items'};
+  document.querySelectorAll('form.lb-form').forEach(function(f){
+    var out=f.querySelector('.lb-esito');
+    function v(n){return f.elements[n]?(f.elements[n].value||'').trim():'';}
+    f.addEventListener('submit',function(ev){
+      ev.preventDefault(); if(v('sito')) return;
+      var scelte=[].map.call(f.querySelectorAll('input[name=scelta]:checked'),function(c){return c.value;});
+      var ok=true,msg='';
+      ['nome','email'].forEach(function(n){var b=v(n)&&(n!=='email'||/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v(n)));f.elements[n].setAttribute('aria-invalid',b?'false':'true');if(!b)ok=false;});
+      if(!scelte.length){ok=false;msg=T.scelta;}
+      if(!f.elements.consenso.checked){ok=false;msg=T.consenso;}
+      if(!ok){out.textContent=msg;return;}
+      var oggetto=f.dataset.oggetto+': '+scelte.join(' + ');
+      var corpo=T.l_nome+': '+v('nome')+'\n'+T.l_email+': '+v('email')+'\n'+T.l_voci+': '+scelte.join(', ')+'\n\n'+T.nota;
+      if(KEY){
+        out.textContent=T.invio;
+        fetch('https://api.web3forms.com/submit',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify({access_key:KEY,subject:oggetto,from_name:v('nome'),name:v('nome'),email:v('email'),message:corpo})})
+        .then(function(r){return r.json();}).then(function(j){out.textContent=j.success?f.dataset.ok:T.errore;if(j.success)f.reset();})
+        .catch(function(){out.textContent=T.errore;});
+      }else{
+        var a=['dacco','mng-crea.com'].join('@');
+        out.textContent=T.posta;
+        location.href='mailto:'+a+'?subject='+encodeURIComponent(oggetto)+'&body='+encodeURIComponent(corpo);
+      }
+    });
+  });
+})();
+</script>
+
+<footer style="max-width: 1360px; margin: 0 auto; padding: 32px 24px 40px; display: flex; flex-wrap: wrap; gap: 8px 24px; justify-content: space-between; font-size: 12px; color: #A3A29E; border-top: 1px solid #2A2A28">
+  <a href="mailto:dacco@mng-crea.com" style="padding: 10px 0; color: #A3A29E">dacco@mng-crea.com</a>
+  <p style="margin: 0; padding: 10px 0">© 2026 MNG-Crea · Riccione RN, Italy · VAT no. IT04615660406 · <a href="/scrivi/" rel="nofollow" style="color: inherit; text-decoration: none">Write</a></p>
+</footer>
+
+</div>
+</body>
+</html>
