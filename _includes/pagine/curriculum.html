@@ -12,7 +12,7 @@
 <link rel="alternate" type="application/atom+xml" href="{{ site.url }}{% if L == "en" %}/feed/en/scritti.xml{% else %}/feed/scritti.xml{% endif %}">
 {%- assign cvd = cv -%}
 {%- assign ruolo = ruolo_base -%}
-{%- assign bio = cvd.informazioni | default: t.bio | strip_html | strip_newlines %}
+{%- assign bio = cvd.informazioni | default: t.bio | replace: "</p>", " " | replace: "<br>", " " | strip_html | normalize_whitespace | strip_newlines %}
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"ProfilePage","url":"{{ site.url }}{{ base }}/curriculum/","inLanguage":"{{ L }}","mainEntity":{"@type":"Person","@id":"{{ site.url }}/curriculum/#io","name":"Daniele Mingucci","jobTitle":{{ ruolo | jsonify }},"description":{{ bio | jsonify }},"image":"{{ site.url }}/img/avatar.jpg","url":"{{ site.url }}/","email":"mailto:dacco@mng-crea.com"{% if cvd.luogo and cvd.luogo != "" %},"address":{"@type":"PostalAddress","addressLocality":{{ cvd.luogo | jsonify }}}{% endif %},"sameAs":["https://dacco1971.tumblr.com","https://www.mng-crea.com"]{% if cvd.esperienze.size > 0 %},"worksFor":[{% assign primo = true %}{% for e in cvd.esperienze %}{% if e.attuale %}{% unless primo %},{% endunless %}{"@type":"Organization","name":{{ e.organizzazione | jsonify }}}{% assign primo = false %}{% endif %}{% endfor %}]{% endif %}{% if cvd.formazione.size > 0 %},"alumniOf":[{% for f in cvd.formazione %}{"@type":"EducationalOrganization","name":{{ f.istituto | jsonify }}}{% unless forloop.last %},{% endunless %}{% endfor %}]{% endif %}{% if cvd.lingue.size > 0 %},"knowsLanguage":[{% for l in cvd.lingue %}{{ l.lingua | jsonify }}{% unless forloop.last %},{% endunless %}{% endfor %}]{% endif %}{% if cvd.collegamenti.size > 0 %},"knows":[{% for c in cvd.collegamenti %}{"@type":"Person","name":{{ c.nome | jsonify }},"url":{{ c.url | jsonify }}}{% unless forloop.last %},{% endunless %}{% endfor %}]{% endif %}}}
 </script>
@@ -59,7 +59,7 @@
           <div class="corpo">
             <p class="q">{{ t.ha_pubblicato }} · {% include data.html d=p.date %}</p>
             <h3 style="margin-top: 4px; font-family: 'Cormorant Garamond', serif; font-size: 22px; font-weight: 500">{{ p.title | escape }}</h3>
-            <p class="r" style="margin-top: 4px">{{ p.excerpt | default: p.content | strip_html | strip_newlines | truncatewords: 28 }}</p>
+            <p class="r" style="margin-top: 4px">{{ p.excerpt | default: p.content | replace: "</p>", " " | replace: "<br>", " " | strip_html | normalize_whitespace | strip_newlines | truncatewords: 28 }}</p>
           </div>
         </a>
       {%- endfor %}

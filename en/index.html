@@ -117,7 +117,7 @@ a[style*="height: 620px"]:hover svg{opacity:1}
     <div style="flex: 999 1 520px; min-width: 0">
       {% if en_scritti.size > 0 %}{% assign ultimo = en_scritti.first %}{% assign etichetta = "Latest article" %}{% if site.home_scritto %}{% assign fisso = en_scritti | where_exp: "p", "p.orig == site.home_scritto" | first %}{% if fisso %}{% assign ultimo = fisso %}{% assign etichetta = "Featured" %}{% endif %}{% endif %}<p style="margin: 0 0 18px; font-size: 12px; letter-spacing: 0.32em; text-transform: uppercase; color: #57564F">{{ etichetta }} · {% include data.html d=ultimo.date %}</p>
       <a href="{{ ultimo.url }}" style="text-decoration: none; color: #121212; font-family: 'Cormorant Garamond', serif; font-weight: 300; font-size: 72px; line-height: 1">{{ ultimo.title | escape }}</a>
-      <p style="margin: 20px 0 0; max-width: 640px; font-size: 15px; line-height: 1.6; color: #57564F">{{ ultimo.excerpt | default: ultimo.content | strip_html | strip_newlines | truncatewords: 24 }}</p>
+      <p style="margin: 20px 0 0; max-width: 640px; font-size: 15px; line-height: 1.6; color: #57564F">{{ ultimo.excerpt | default: ultimo.content | replace: "</p>", " " | replace: "<br>", " " | strip_html | normalize_whitespace | strip_newlines | truncatewords: 24 }}</p>
     {% endif %}</div>
     <a href="/en/scritti/" style="padding: 14px 0; border-bottom: 1px solid #121212; text-decoration: none; color: #121212; font-size: 13px; letter-spacing: 0.18em; text-transform: uppercase">All articles</a>
   </div>

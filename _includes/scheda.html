@@ -12,8 +12,8 @@
   </div>
   <div class="li-post-corpo">
     <h2><a href="{{ p.url }}" style="color: inherit; text-decoration: none">{{ p.title | escape }}</a></h2>
-    {%- assign parole = estratto | strip_html | strip_newlines | number_of_words %}
-    <p>{{ estratto | strip_html | strip_newlines | truncatewords: 45, "" }}{% if parole > 45 or p.content.size > estratto.size %}… <a class="altro" href="{{ p.url }}">{{ t.altro }}</a>{% endif %}</p>
+    {%- assign parole = estratto | replace: "</p>", " " | replace: "<br>", " " | strip_html | normalize_whitespace | strip_newlines | number_of_words %}
+    <p>{{ estratto | replace: "</p>", " " | replace: "<br>", " " | strip_html | normalize_whitespace | strip_newlines | truncatewords: 45, "" }}{% if parole > 45 or p.content.size > estratto.size %}… <a class="altro" href="{{ p.url }}">{{ t.altro }}</a>{% endif %}</p>
   </div>
   {%- if p.immagine %}
   <a href="{{ p.url }}"><img class="li-post-img" src="{{ p.immagine }}" alt="" loading="lazy"></a>

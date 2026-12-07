@@ -5,9 +5,9 @@
 {% include lingua.html testa=true %}
 {%- assign estratto = page.excerpt | default: content -%}
 <title>{{ page.title | escape }} — Daniele Mingucci</title>
-<meta name="description" content="{{ estratto | strip_html | strip_newlines | truncatewords: 30 | escape }}">
+<meta name="description" content="{{ estratto | replace: "</p>", " " | replace: "<br>", " " | strip_html | normalize_whitespace | strip_newlines | truncatewords: 30 | escape }}">
 <meta property="og:title" content="{{ page.title | escape }}">
-<meta property="og:description" content="{{ estratto | strip_html | strip_newlines | truncatewords: 30 | escape }}">
+<meta property="og:description" content="{{ estratto | replace: "</p>", " " | replace: "<br>", " " | strip_html | normalize_whitespace | strip_newlines | truncatewords: 30 | escape }}">
 <meta property="og:type" content="article">
 {%- if page.immagine %}
 <meta property="og:image" content="{% if page.immagine contains '://' %}{{ page.immagine }}{% else %}{{ site.url }}{{ page.immagine }}{% endif %}">
