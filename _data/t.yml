@@ -90,7 +90,7 @@ it:
   ct_cognome: Cognome
   ct_email: Email
   ct_motivo: "Per cosa mi contatti?"
-  ct_motivi: ["Un progetto o una collaborazione", "STRAMBA e la nautica", "Startup: Traspality, Books121, Capital Units", "Comunicazione e linguaggi", "Scritti e romanzi", "Altro"]
+  ct_motivi: ["Un progetto o una collaborazione", "STRAMBA e la nautica", "Tools philosophy: Traspality, Books121, Capital Units", "Comunicazione e linguaggi", "Scritti e romanzi", "Altro"]
   ct_messaggio: Messaggio
   ct_invia: Invia
   ct_invio: Invio in corso…
@@ -191,7 +191,7 @@ en:
   ct_cognome: "Last name"
   ct_email: Email
   ct_motivo: "What is it about?"
-  ct_motivi: ["A project or collaboration", "STRAMBA and sailing", "Startups: Traspality, Books121, Capital Units", "Communication and languages", "Writings and novels", "Other"]
+  ct_motivi: ["A project or collaboration", "STRAMBA and sailing", "Tools philosophy: Traspality, Books121, Capital Units", "Communication and languages", "Writings and novels", "Other"]
   ct_messaggio: Message
   ct_invia: Send
   ct_invio: Sending…
