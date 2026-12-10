@@ -1,6 +1,8 @@
 """Porta sul sito i nuovi post di dacco1971.tumblr.com (solo i propri, non i reblog).
-Gira su GitHub Actions ogni 12 ore. Si ferma al primo post gia' presente nel sito."""
-import json,re,html,unicodedata,datetime,os,glob,urllib.request
+Gira su GitHub Actions ogni ora. Si ferma al primo post gia' presente nel sito.
+Correzioni: se uno degli ultimi post viene modificato su Tumblr, la modifica arriva anche sul sito,
+ma solo se quel post non e' stato corretto a mano sul sito (lo dice l'impronta "tumblr_hash")."""
+import json,re,html,unicodedata,datetime,os,glob,urllib.request,hashlib
 BLOG="https://dacco1971.tumblr.com"
 POSTS=os.path.join(os.path.dirname(__file__),"..","_posts")
 def slugify(s):
@@ -20,6 +22,7 @@ def clean(b):
     b=re.sub(r'\sdata-npf=\'[^\']*\'','',b)
     b=re.sub(r'\s(width|height)="\d+"','',b) if "<iframe" not in b else b
     return b.strip()
+def impronta(title,body): return hashlib.sha1((title+"\n"+body).encode("utf-8")).hexdigest()[:12]
 
 def fetch(start):
     req=urllib.request.Request(f"{BLOG}/api/read/json?num=50&start={start}",headers={"User-Agent":"danielemingucci.com sync"})
@@ -36,22 +39,7 @@ def slim(p):
         o["photos"]=[u for u in o["photos"] if u]
     if p["type"]=="video" and p.get("video-player"): o["player"]=p["video-player"]
     return o
-known=set()
-for f in glob.glob(os.path.join(POSTS,"*")):
-    m=re.search(r"^tumblr: .*/post/(\d+)",open(f,encoding="utf-8").read(),re.M)
-    if m: known.add(m.group(1))
-existing={os.path.basename(f)[:-5] for f in glob.glob(os.path.join(POSTS,"*.html"))}
-new=[]; stop=False
-for start in range(0,500,50):
-    page=fetch(start)
-    if not page: break
-    for p in page:
-        if p.get("reblogged-from-url") or p.get("reblogged-root-url"): continue
-        if str(p["id"]) in known: stop=True; break
-        new.append(slim(p))
-    if stop: break
-for p in reversed(new):
-    d=datetime.datetime.strptime(p["date"],"%Y-%m-%d %H:%M:%S GMT").replace(tzinfo=datetime.timezone.utc)
+def render(p):
     t=p["type"]; title=""; body=""; cat="taccuino"; img=None
     if t=="regular":
         cat="scritti"; b=clean(p.get("regular-body",""))
@@ -88,16 +76,59 @@ for p in reversed(new):
     elif t=="conversation":
         title=text(p.get("conversation-title","")) or words(text(p.get("conversation-text","")),8)
         body=p.get("conversation-text","")
-    title=title or "Senza titolo"
+    return cat,(title or "Senza titolo"),body,img
+def pubdate(p): return datetime.datetime.strptime(p["date"],"%Y-%m-%d %H:%M:%S GMT").replace(tzinfo=datetime.timezone.utc)
+
+known={}
+for f in glob.glob(os.path.join(POSTS,"*")):
+    m=re.search(r"^tumblr: .*/post/(\d+)",open(f,encoding="utf-8").read(),re.M)
+    if m: known[m.group(1)]=f
+existing={os.path.basename(f)[:-5] for f in glob.glob(os.path.join(POSTS,"*.html"))}
+new=[]; recent=[]; stop=False
+for start in range(0,500,50):
+    page=fetch(start)
+    if not page: break
+    for p in page:
+        if p.get("reblogged-from-url") or p.get("reblogged-root-url"): continue
+        if str(p["id"]) in known:
+            if start==0: recent.append(slim(p))   # gli ultimi post gia' sul sito: controllo se sono stati corretti
+            stop=True; continue
+        if not stop: new.append(slim(p))
+    if stop: break
+
+# Correzioni fatte su Tumblr
+corretti=0
+for p in recent:
+    f=known[str(p["id"])]; txt=open(f,encoding="utf-8").read()
+    mt=re.search(r"^title: (.*)$",txt,re.M); mb=re.search(r"\{% raw %\}\n(.*)\n\{% endraw %\}",txt,re.S)
+    if not (mt and mb): continue
+    cur_title=json.loads(mt.group(1)); cur_body=mb.group(1)
+    mh=re.search(r"^tumblr_hash: (\w+)$",txt,re.M)
+    if mh:
+        if mh.group(1)!=impronta(cur_title,cur_body): continue   # corretto a mano sul sito: non lo tocco
+    elif (datetime.datetime.now(datetime.timezone.utc)-pubdate(p)).days>14: continue   # post vecchi senza impronta: non li tocco
+    cat,title,body,img=render(p)
+    if title==cur_title and body==cur_body and mh: continue
+    txt=re.sub(r"^title: .*$",lambda m:"title: "+json.dumps(title,ensure_ascii=False),txt,count=1,flags=re.M)
+    txt=txt.replace(mb.group(0),"{% raw %}\n"+body+"\n{% endraw %}",1)
+    h="tumblr_hash: "+impronta(title,body)
+    txt=re.sub(r"^tumblr_hash: \w+$",lambda m:h,txt,count=1,flags=re.M) if mh else re.sub(r"^(tumblr: .*)$",lambda m:m.group(1)+"\n"+h,txt,count=1,flags=re.M)
+    open(f,"w",encoding="utf-8").write(txt)
+    if not (title==cur_title and body==cur_body): corretti+=1; print("corretto:",title)
+
+# Post nuovi
+for p in reversed(new):
+    d=pubdate(p); t=p["type"]
+    cat,title,body,img=render(p)
     slug=slugify(p.get("slug") or title) or str(p["id"])
     # l'indirizzo è /scritti/<slug>/: se un altro post (anche di un altro giorno) ha già questo slug, lo rendo unico
     if slug in {re.sub(r"^\d{4}-\d{2}-\d{2}-","",x) for x in existing}: slug=f"{slug}-{str(str(p['id']))[-6:]}"
     existing.add(f"{d.strftime('%Y-%m-%d')}-{slug}")
-    fm=["---",f"title: {json.dumps(title,ensure_ascii=False)}",f"date: {d.strftime('%Y-%m-%d %H:%M:%S')} +0000",f"categories: [{cat}]",f"formato: {t}",f"tumblr: {p['url']}"]
+    fm=["---",f"title: {json.dumps(title,ensure_ascii=False)}",f"date: {d.strftime('%Y-%m-%d %H:%M:%S')} +0000",f"categories: [{cat}]",f"formato: {t}",f"tumblr: {p['url']}",f"tumblr_hash: {impronta(title,body)}"]
     tags=[x for x in (p.get("tags") or []) if x]
     if tags: fm.append("tags: "+json.dumps(tags,ensure_ascii=False))
     if img: fm.append(f"immagine: {img}")
     fm.append("---")
     open(os.path.join(POSTS,f"{d.strftime('%Y-%m-%d')}-{slug}.html"),"w",encoding="utf-8").write("\n".join(fm)+"\n{% raw %}\n"+body+"\n{% endraw %}\n")
     print("nuovo:",cat,title)
-print(f"{len(new)} post nuovi")
+print(f"{len(new)} post nuovi, {corretti} corretti")

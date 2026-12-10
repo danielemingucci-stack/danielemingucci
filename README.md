@@ -19,7 +19,8 @@ Per farlo subito: Actions › "Collegamenti → aggiornati" › Run workflow.
 ## Tumblr → sito, in automatico
 Ogni ora GitHub controlla dacco1971.tumblr.com e porta sul sito i post nuovi (solo i tuoi, non i reblog).
 Per farlo subito: Actions › "Tumblr → sito" › Run workflow.
-Un post già arrivato non si aggiorna da Tumblr: per correggerlo usa l'editor (/scrivi/ › Archivio Tumblr).
+Correzioni: se correggi uno degli ultimi post su Tumblr, entro un'ora la correzione arriva anche sul sito.
+Un post che hai corretto a mano sul sito (editor /scrivi/) non viene più toccato da Tumblr.
 
 ## Come aggiungere uno scritto
 
