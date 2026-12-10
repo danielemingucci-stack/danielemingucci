@@ -17,8 +17,9 @@ Una volta al giorno GitHub controlla i collegamenti del profilo: se una persona 
 Per farlo subito: Actions › "Collegamenti → aggiornati" › Run workflow.
 
 ## Tumblr → sito, in automatico
-Due volte al giorno GitHub controlla dacco1971.tumblr.com e porta sul sito i post nuovi (solo i tuoi, non i reblog).
+Ogni ora GitHub controlla dacco1971.tumblr.com e porta sul sito i post nuovi (solo i tuoi, non i reblog).
 Per farlo subito: Actions › "Tumblr → sito" › Run workflow.
+Un post già arrivato non si aggiorna da Tumblr: per correggerlo usa l'editor (/scrivi/ › Archivio Tumblr).
 
 ## Come aggiungere uno scritto
 
