@@ -63,3 +63,7 @@ Tutto ciò che è in italiano ha una versione inglese sotto `/en/` (in alto, dop
   Un post senza traduzione compare solo in italiano: dalla sua pagina, EN porta all'elenco inglese.
 - Poesie e canzoni di altri autori, e alcune citazioni lunghe, nella versione inglese restano in originale.
 
+
+## Caratteri e privacy
+I caratteri stanno nella cartella `fonts/` (niente Google Fonts): `principale.css` per tutto il sito, `wildflowr.css` e `ringphone.css` per quelle due pagine.
+La privacy è in `_includes/pagine/privacy.html` (italiano e inglese), online su /privacy/ e /en/privacy/. Se aggiungi un servizio esterno o un modulo, aggiornala.
