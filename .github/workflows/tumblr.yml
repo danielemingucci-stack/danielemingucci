@@ -2,7 +2,7 @@ name: Tumblr → sito
 
 on:
   schedule:
-    - cron: "17 5,17 * * *"   # due volte al giorno (06:17 e 18:17 ora italiana)
+    - cron: "17 5,11,17 * * *"   # tre volte al giorno (06:17, 12:17 e 18:17 ora italiana)
   workflow_dispatch: {}        # e quando vuoi, dal pulsante "Run workflow"
 
 permissions:
