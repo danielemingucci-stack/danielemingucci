@@ -87,6 +87,7 @@ it:
   ct_titolo: "Parliamone."
   ct_intro: "Scrivimi due righe: ti rispondo io."
   ct_nome: Nome
+  rs_nome: "Nome e cognome"
   ct_cognome: Cognome
   ct_email: Email
   ct_motivo: "Per cosa mi contatti?"
@@ -188,6 +189,7 @@ en:
   ct_titolo: "Let's talk."
   ct_intro: "Write me a few lines: I answer in person."
   ct_nome: "First name"
+  rs_nome: Name
   ct_cognome: "Last name"
   ct_email: Email
   ct_motivo: "What is it about?"

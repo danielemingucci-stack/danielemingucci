@@ -1,0 +1,70 @@
+{%- comment -%} Modulo "Rispondi" sotto uno scritto: arriva via Web3Forms con il titolo dello scritto come oggetto. {%- endcomment -%}
+<style>
+.rs{display:none;padding:8px 24px 28px;border-top:1px solid #ECEAE5}
+.rs.aperto,.rs:target{display:block}
+.rs h2{margin:20px 0 4px;font-family:'Cormorant Garamond',serif;font-weight:400;font-size:28px;color:#121212}
+.rs .sott{margin:0 0 20px;font-size:14px;color:#57564F}
+.rs .riga{display:flex;flex-wrap:wrap;gap:0 24px}
+.rs .campo{flex:1 1 200px;min-width:0;margin:0 0 20px}
+.rs label.et{display:block;margin:0 0 4px;font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:#57564F}
+.rs input[type=text],.rs input[type=email],.rs textarea{width:100%;box-sizing:border-box;padding:8px 0;border:0;border-bottom:1px solid #A3A29E;border-radius:0;background:transparent;color:#121212;font:400 17px/1.5 Jost,sans-serif;outline:none}
+.rs textarea{min-height:120px;resize:vertical}
+.rs input:focus,.rs textarea:focus{border-bottom-color:#B8925A}
+.rs [aria-invalid=true]{border-bottom-color:#B3261E}
+.rs .esca{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.rs button{padding:12px 0;border:0;border-bottom:1px solid #B8925A;background:transparent;color:#121212;font:400 13px Jost,sans-serif;letter-spacing:.18em;text-transform:uppercase;cursor:pointer}
+.rs button[disabled]{opacity:.5;cursor:default}
+.rs .esito{margin:16px 0 0;min-height:1.5em;font-size:15px;color:#121212}
+.rs .nota{margin:12px 0 0;font-size:12px;color:#57564F}
+</style>
+<section id="rispondi" class="rs" aria-label="{{ t.rispondi }}">
+  <h2>{{ t.rispondi }}</h2>
+  <p class="sott">{{ page.title | escape }}</p>
+  <form id="rs-form" novalidate data-key="{{ site.contatti.web3forms_key }}" data-oggetto="{{ t.rispondi }}: {{ page.title | escape }}" data-invio="{{ t.ct_invio }}" data-ok="{{ t.ct_ok }}" data-errore="{{ t.ct_errore }}" data-posta="{{ t.ct_posta }}" data-nome="{{ t.rs_nome }}" data-url="{{ site.url }}{{ page.url }}">
+    <div class="riga">
+      <div class="campo"><label class="et" for="rs-nome">{{ t.rs_nome }}</label><input type="text" id="rs-nome" name="nome" autocomplete="name" required></div>
+      <div class="campo"><label class="et" for="rs-email">{{ t.ct_email }}</label><input type="email" id="rs-email" name="email" autocomplete="email" inputmode="email" required></div>
+    </div>
+    <div class="campo"><label class="et" for="rs-messaggio">{{ t.ct_messaggio }}</label><textarea id="rs-messaggio" name="messaggio" required></textarea></div>
+    <div class="esca" aria-hidden="true"><label>Non compilare <input type="text" name="sito" tabindex="-1" autocomplete="off"></label></div>
+    <button type="submit">{{ t.ct_invia }}</button>
+    <p class="esito" role="status" aria-live="polite"></p>
+    <p class="nota">{{ t.ct_privacy }}</p>
+  </form>
+</section>
+<script>
+(function(){
+  var s=document.getElementById('rispondi'), f=document.getElementById('rs-form'); if(!f) return;
+  function apri(){ s.classList.add('aperto'); }
+  document.querySelectorAll('a[href="#rispondi"]').forEach(function(a){
+    a.addEventListener('click',function(e){ e.preventDefault(); apri(); s.scrollIntoView({behavior:'smooth'}); f.elements.nome.focus({preventScroll:true}); });
+  });
+  if(location.hash==='#rispondi') apri();
+  var esito=f.querySelector('.esito'), btn=f.querySelector('button'), D=f.dataset;
+  function val(n){return (f.elements[n].value||'').trim();}
+  f.addEventListener('submit',function(e){
+    e.preventDefault();
+    if(val('sito')) return;                       // trappola per i robot
+    var ok=true;
+    ['nome','email','messaggio'].forEach(function(n){
+      var el=f.elements[n], buono=val(n)&&(n!=='email'||/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(val(n)));
+      el.setAttribute('aria-invalid',buono?'false':'true'); if(!buono) ok=false;
+    });
+    if(!ok){ var primo=f.querySelector('[aria-invalid=true]'); if(primo) primo.focus(); return; }
+    var corpo=val('messaggio')+'\n\n— '+D.url;
+    if(D.key){
+      btn.disabled=true; esito.textContent=D.invio;
+      fetch('https://api.web3forms.com/submit',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},
+        body:JSON.stringify({access_key:D.key,subject:D.oggetto,from_name:val('nome'),name:val('nome'),email:val('email'),message:corpo,scritto:D.url})})
+      .then(function(r){return r.json();})
+      .then(function(j){ if(j.success){esito.textContent=D.ok; f.reset();} else {esito.textContent=D.errore;} })
+      .catch(function(){esito.textContent=D.errore;})
+      .then(function(){btn.disabled=false;});
+    } else {
+      var a=['dacco','mng-crea.com'].join('@');
+      esito.textContent=D.posta;
+      location.href='mailto:'+a+'?subject='+encodeURIComponent(D.oggetto)+'&body='+encodeURIComponent(D.nome+': '+val('nome')+'\nEmail: '+val('email')+'\n\n'+corpo);
+    }
+  });
+})();
+</script>

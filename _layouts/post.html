@@ -43,8 +43,9 @@
       <div class="li-post-azioni">
         {%- if taccuino %}<a href="{{ base }}/taccuino/">{{ t.tutto_taccuino }}</a>{% else %}<a href="{{ base }}/scritti/">{{ t.tutti_scritti }}</a>{% endif %}
         {%- if page.tumblr %}<a href="{{ page.tumblr }}">{{ t.su_tumblr }}</a>{% endif %}
-        <a href="mailto:dacco@mng-crea.com?subject={{ page.title | uri_escape }}">{{ t.rispondi }}</a>
+        <a href="#rispondi">{{ t.rispondi }}</a>
       </div>
+      {%- include rispondi.html %}
     </article>
 
     <nav class="li-card li-pad" aria-label="{{ t.altri_scritti }}" style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px">

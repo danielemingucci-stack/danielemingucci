@@ -21,6 +21,6 @@
   <div class="li-post-azioni">
     <a href="{{ p.url }}">{{ t.leggi }}</a>
     {%- if p.tumblr %}<a href="{{ p.tumblr }}">{{ t.su_tumblr }}</a>{% endif %}
-    <a href="mailto:dacco@mng-crea.com?subject={{ p.title | uri_escape }}">{{ t.rispondi }}</a>
+    <a href="{{ p.url }}#rispondi">{{ t.rispondi }}</a>
   </div>
 </article>
