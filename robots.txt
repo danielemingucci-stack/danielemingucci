@@ -1,5 +1,6 @@
 User-agent: *
 Disallow: /scrivi/
 Disallow: /ringphone/ingresso-k7m2x/
+Disallow: /prova-capitoli/
 
 Sitemap: https://www.danielemingucci.com/sitemap.xml

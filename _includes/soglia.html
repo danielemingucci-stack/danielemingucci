@@ -1,0 +1,120 @@
+{%- comment -%}
+Soglia a capitoli. Uso: {% include soglia.html progetto="kerga" %}
+I testi dei capitoli e il patto NON stanno nella repo (che è pubblica): stanno su Supabase,
+schema "soglia" del progetto Star Prof, e si leggono solo dopo l'ingresso. Vedi README.
+{%- endcomment -%}
+<section class="sg" data-progetto="{{ include.progetto }}" data-url="{{ site.soglia.url }}" data-key="{{ site.soglia.key }}" data-w3f="{{ site.contatti.web3forms_key }}" aria-live="polite">
+<style>
+.sg{background:#121212;color:#F7F7F5;border-top:1px solid #2A2A28}
+.sg-in{max-width:860px;margin:0 auto;padding:88px 24px}
+.sg .et{display:block;margin:0 0 4px;font-size:12px;letter-spacing:.24em;text-transform:uppercase;color:#A3A29E}
+.sg h2{margin:0 0 32px;font-family:'Cormorant Garamond',serif;font-weight:300;font-size:56px;line-height:1}
+.sg h3{margin:0;font-family:'Cormorant Garamond',serif;font-weight:400;font-size:32px;line-height:1.15}
+.sg ol{list-style:none;margin:0 0 40px;padding:0;border-top:1px solid #2A2A28}
+.sg li{padding:16px 0;border-bottom:1px solid #2A2A28;display:flex;justify-content:space-between;gap:16px;align-items:baseline}
+.sg li span{font-size:13px;color:#A3A29E;white-space:nowrap}
+.sg .patto{margin:0 0 28px;padding:24px;border:1px solid #57564F;font-family:'Cormorant Garamond',serif;font-size:22px;line-height:1.45}
+.sg .campo{margin:0 0 28px}
+.sg input[type=text],.sg input[type=email]{width:100%;box-sizing:border-box;padding:10px 0;border:0;border-bottom:1px solid #57564F;border-radius:0;background:transparent;color:#F7F7F5;font:400 18px/1.5 Jost,sans-serif;outline:none}
+.sg input:focus{border-bottom-color:#B8925A}
+.sg .spunta{display:flex;gap:12px;align-items:flex-start;margin:0 0 28px;font-size:15px;line-height:1.6;color:#D4D3CF;cursor:pointer}
+.sg .spunta input{margin-top:5px;accent-color:#B8925A}
+.sg button{padding:14px 0;border:0;border-bottom:1px solid #B8925A;background:transparent;color:#F7F7F5;font:400 13px Jost,sans-serif;letter-spacing:.18em;text-transform:uppercase;cursor:pointer}
+.sg button[disabled]{opacity:.5;cursor:default}
+.sg .esito{margin:20px 0 0;min-height:1.5em;font-size:15px;color:#D4D3CF}
+.sg .cap{padding:40px 0;border-top:1px solid #2A2A28}
+.sg .cap-testo{margin-top:20px;font-size:17px;line-height:1.8;color:#E4E3DF}
+.sg .cap-testo p{margin:0 0 1em}
+.sg .chiuso{margin:12px 0 0;font-size:15px;color:#A3A29E}
+.sg .esci{margin-top:40px;font-size:12px;color:#A3A29E}
+.sg .esci a{color:inherit}
+.sg .nota{margin:20px 0 0;font-size:12px;color:#A3A29E}
+.sg .esca{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+@media (max-width:760px){.sg h2{font-size:40px}.sg-in{padding:64px 24px}}
+</style>
+<div class="sg-in"><p class="esito">…</p></div>
+<script>
+(function(){
+  var S=document.currentScript.closest('.sg'), box=S.querySelector('.sg-in'), D=S.dataset;
+  var P=D.progetto, CHIAVE='soglia:'+P, mesi=['gennaio','febbraio','marzo','aprile','maggio','giugno','luglio','agosto','settembre','ottobre','novembre','dicembre'];
+  function rpc(f,a){
+    return fetch(D.url+'/rest/v1/rpc/'+f,{method:'POST',headers:{apikey:D.key,'Content-Type':'application/json'},body:JSON.stringify(a)})
+      .then(function(r){return r.json().then(function(j){if(!r.ok)throw new Error(j&&j.message||'errore');return j;});});
+  }
+  function esc(s){var d=document.createElement('div');d.textContent=s==null?'':String(s);return d.innerHTML;}
+  function token(v){try{if(v===null)localStorage.removeItem(CHIAVE);else if(v)localStorage.setItem(CHIAVE,v);return localStorage.getItem(CHIAVE);}catch(e){return v||null;}}
+  function avvisa(oggetto,righe){ // avviso a Dacco via Web3Forms; se fallisce, non blocca niente
+    if(!D.w3f)return;
+    fetch('https://api.web3forms.com/submit',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},
+      body:JSON.stringify({access_key:D.w3f,subject:oggetto,from_name:'Soglia — '+P,message:righe.join('\n')})}).catch(function(){});
+  }
+  function data(iso){var p=iso.split('-');return (+p[2])+' '+mesi[+p[1]-1];}
+
+  function soglia(info){
+    var indice=info.capitoli.map(function(c){return '<li>'+esc(c.titolo)+'<span>chiuso</span></li>';}).join('');
+    box.innerHTML=
+      '<span class="et">Capitoli</span><ol>'+indice+'</ol>'+
+      '<form novalidate>'+
+        '<span class="et">Il patto</span><div class="patto">'+esc(info.patto.testo)+'</div>'+
+        '<div class="campo"><label class="et" for="sg-nome">Nome</label><input type="text" id="sg-nome" name="nome" autocomplete="name"></div>'+
+        '<div class="campo"><label class="et" for="sg-email">Email</label><input type="email" id="sg-email" name="email" autocomplete="email" inputmode="email" required></div>'+
+        '<label class="spunta"><input type="checkbox" name="ok" required> Accetto il patto qui sopra.</label>'+
+        '<div class="esca" aria-hidden="true"><label>Non compilare <input type="text" name="sito" tabindex="-1" autocomplete="off"></label></div>'+
+        '<button type="submit">Entra</button><p class="esito" role="status"></p>'+
+        '<p class="nota">Email e accettazione del patto restano registrate con la data. <a href="/privacy/" style="color:inherit">Privacy</a></p>'+
+      '</form>';
+    var f=box.querySelector('form'), es=f.querySelector('.esito'), b=f.querySelector('button');
+    f.addEventListener('submit',function(e){
+      e.preventDefault(); if(f.elements.sito.value)return;
+      var email=f.elements.email.value.trim(), nome=f.elements.nome.value.trim();
+      if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)){es.textContent='Serve un indirizzo email valido.';f.elements.email.focus();return;}
+      if(!f.elements.ok.checked){es.textContent='Per entrare serve accettare il patto.';return;}
+      b.disabled=true; es.textContent='…';
+      rpc('soglia_entra',{p_progetto:P,p_email:email,p_nome:nome,p_patto:info.patto.codice})
+        .then(function(r){
+          token(r.token);
+          if(r.nuovo) avvisa('Soglia: nuovo ingresso · '+info.titolo,['Progetto: '+info.titolo,'Nome: '+(nome||'—'),'Email: '+email,'Patto: '+info.patto.codice,'Pagina: '+location.href]);
+          return leggi();
+        })
+        .catch(function(){es.textContent='Qualcosa non ha funzionato. Riprova tra poco.';b.disabled=false;});
+    });
+  }
+
+  function capitoli(d){
+    box.innerHTML=d.capitoli.map(function(c){
+      var h='<div class="cap"><span class="et">Capitolo '+c.numero+'</span><h3>'+esc(c.titolo)+'</h3>';
+      if(c.stato==='aperto') h+='<div class="cap-testo">'+c.testo+'</div>';
+      else if(c.stato==='dal') h+='<p class="chiuso">Si apre il '+data(c.dal)+'.</p>';
+      else if(c.stato==='richiesto') h+='<p class="chiuso">Richiesto. Quando è aperto, lo trovi qui.</p>';
+      else h+='<p class="chiuso">Si apre su richiesta.</p><button type="button" data-chiedi="'+c.numero+'">Chiedi questo capitolo</button>';
+      return h+'</div>';
+    }).join('')+'<p class="esci">Sei entrato come '+esc(d.email)+'. <a href="#" data-esci>Non sei tu?</a></p>';
+    box.querySelectorAll('[data-chiedi]').forEach(function(b){
+      b.addEventListener('click',function(){
+        var n=+b.dataset.chiedi; b.disabled=true;
+        rpc('soglia_chiedi',{p_progetto:P,p_token:token(),p_numero:n}).then(function(){
+          avvisa('Soglia: richiesta capitolo '+n+' · '+P,['Progetto: '+P,'Capitolo: '+n,'Email: '+d.email,'Nome: '+(d.nome||'—')]);
+          return leggi();
+        }).catch(function(){b.disabled=false;});
+      });
+    });
+    box.querySelector('[data-esci]').addEventListener('click',function(e){e.preventDefault();token(null);avvio();});
+  }
+
+  function leggi(){
+    return rpc('soglia_leggi',{p_progetto:P,p_token:token()}).then(capitoli);
+  }
+  function avvio(){
+    var t=token();
+    (t?leggi().catch(function(){token(null);return null;}):Promise.resolve(null)).then(function(ok){
+      if(ok!==null&&token())return;
+      return rpc('soglia_info',{p_progetto:P}).then(function(info){
+        if(!info){box.innerHTML='<p class="esito">Questo progetto non è ancora aperto.</p>';return;}
+        soglia(info);
+      });
+    }).catch(function(){box.innerHTML='<p class="esito">Al momento non riesco a caricare i capitoli.</p>';});
+  }
+  avvio();
+})();
+</script>
+</section>

@@ -62,6 +62,12 @@ exclude:
 contatti:
   web3forms_key: "61f0d220-0070-4fb6-b67a-df8394c84fc9"
 
+# Soglia a capitoli (_includes/soglia.html): capitoli e patti stanno su Supabase,
+# progetto "Star Prof", schema "soglia". La chiave è pubblica per natura.
+soglia:
+  url: "https://vobtcskkoczmiumtrdfo.supabase.co"
+  key: "sb_publishable_fSw_b9bJnce1__uiBAZgCA_VX3M3Ice"
+
 # Home: scritto mostrato in evidenza (nome del file in _posts, senza estensione).
 # Lascia vuoto per mostrare sempre l'ultimo scritto pubblicato.
 home_scritto: ""
