@@ -55,10 +55,10 @@ schema "soglia" del progetto Star Prof, e si leggono solo dopo l'ingresso. Vedi 
     box.innerHTML=
       '<span class="et">Capitoli</span><ol>'+indice+'</ol>'+
       '<form novalidate>'+
-        '<span class="et">Il patto</span><div class="patto">'+esc(info.patto.testo)+'</div>'+
+        '<span class="et">'+esc(info.patto.nome||'Il patto')+'</span><div class="patto">'+esc(info.patto.testo)+'</div>'+
         '<div class="campo"><label class="et" for="sg-nome">Nome</label><input type="text" id="sg-nome" name="nome" autocomplete="name"></div>'+
         '<div class="campo"><label class="et" for="sg-email">Email</label><input type="email" id="sg-email" name="email" autocomplete="email" inputmode="email" required></div>'+
-        '<label class="spunta"><input type="checkbox" name="ok" required> Accetto il patto qui sopra.</label>'+
+        '<label class="spunta"><input type="checkbox" name="ok" required> Accetto.</label>'+
         '<div class="esca" aria-hidden="true"><label>Non compilare <input type="text" name="sito" tabindex="-1" autocomplete="off"></label></div>'+
         '<button type="submit">Entra</button><p class="esito" role="status"></p>'+
         '<p class="nota">Email e accettazione del patto restano registrate con la data. <a href="/privacy/" style="color:inherit">Privacy</a></p>'+
