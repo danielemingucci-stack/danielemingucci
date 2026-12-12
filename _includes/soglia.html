@@ -61,7 +61,7 @@ schema "soglia" del progetto Star Prof, e si leggono solo dopo l'ingresso. Vedi 
         '<label class="spunta"><input type="checkbox" name="ok" required> <span>Accetto il '+(info.patto.url?'<a href="'+esc(info.patto.url)+'" target="_blank" style="color:inherit">'+esc(info.patto.nome||'patto')+'</a>':esc(info.patto.nome||'patto'))+'.</span></label>'+
         '<div class="esca" aria-hidden="true"><label>Non compilare <input type="text" name="sito" tabindex="-1" autocomplete="off"></label></div>'+
         '<button type="submit">Entra</button><p class="esito" role="status"></p>'+
-        '<p class="nota">Email e accettazione del patto restano registrate con la data. <a href="/privacy/" style="color:inherit">Privacy</a></p>'+
+        '<p class="nota">Ti arriva un link per entrare. Email e accettazione del patto restano registrate con la data. <a href="/privacy/" style="color:inherit">Privacy</a></p>'+
       '</form>';
     var f=box.querySelector('form'), es=f.querySelector('.esito'), b=f.querySelector('button');
     f.addEventListener('submit',function(e){
@@ -70,11 +70,14 @@ schema "soglia" del progetto Star Prof, e si leggono solo dopo l'ingresso. Vedi 
       if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)){es.textContent='Serve un indirizzo email valido.';f.elements.email.focus();return;}
       if(!f.elements.ok.checked){es.textContent='Per entrare serve accettare il '+(info.patto.nome||'patto')+'.';f.elements.ok.focus();return;}
       b.disabled=true; es.textContent='…';
-      rpc('soglia_entra',{p_progetto:P,p_email:email,p_nome:nome,p_patto:info.patto.codice})
-        .then(function(r){
-          token(r.token);
-          if(r.nuovo) avvisa('Soglia: nuovo ingresso · '+info.titolo,['Progetto: '+info.titolo,'Nome: '+(nome||'—'),'Email: '+email,'Patto: '+info.patto.codice,'Pagina: '+location.href]);
-          return leggi();
+      fetch(D.url+'/functions/v1/soglia-entra',{method:'POST',headers:{'Content-Type':'application/json'},
+        body:JSON.stringify({progetto:P,email:email,nome:nome,patto:info.patto.codice,pagina:location.href.split('#')[0],sito:f.elements.sito.value})})
+        .then(function(r){return r.json().then(function(j){if(!r.ok)throw new Error(j.errore||'errore');return j;});})
+        .then(function(){
+          box.innerHTML='<span class="et">Controlla la posta</span><h3>Ti ho mandato un link a '+esc(email)+'.</h3>'+
+            '<p class="chiuso">Aprilo da questo dispositivo per entrare. Se non arriva entro qualche minuto, guarda anche nello spam.</p>'+
+            '<p class="esci"><a href="#" data-ancora>Indirizzo sbagliato? Riprova</a></p>';
+          box.querySelector('[data-ancora]').addEventListener('click',function(e){e.preventDefault();soglia(info);});
         })
         .catch(function(){es.textContent='Qualcosa non ha funzionato. Riprova tra poco.';b.disabled=false;});
     });
@@ -104,6 +107,17 @@ schema "soglia" del progetto Star Prof, e si leggono solo dopo l'ingresso. Vedi 
   function leggi(){
     return rpc('soglia_leggi',{p_progetto:P,p_token:token()}).then(capitoli);
   }
+  function dalLink(){
+    var m=location.hash.match(new RegExp('soglia-'+P.replace(/[^a-z0-9-]/gi,'')+'=([0-9a-f-]{36})'));
+    if(!m)return Promise.resolve();
+    history.replaceState(null,'',location.pathname+location.search);
+    return rpc('soglia_conferma',{p_progetto:P,p_token:m[1]}).then(function(r){
+      token(m[1]);
+      if(r.primo) return rpc('soglia_leggi',{p_progetto:P,p_token:m[1]}).then(function(d){
+        avvisa('Soglia: nuovo ingresso · '+P,['Progetto: '+P,'Nome: '+(d.nome||'—'),'Email: '+d.email,'Pagina: '+location.href]);
+      }).catch(function(){});
+    }).catch(function(){});
+  }
   function avvio(){
     var t=token();
     (t?leggi().catch(function(){token(null);return null;}):Promise.resolve(null)).then(function(ok){
@@ -114,7 +128,7 @@ schema "soglia" del progetto Star Prof, e si leggono solo dopo l'ingresso. Vedi 
       });
     }).catch(function(){box.innerHTML='<p class="esito">Al momento non riesco a caricare i capitoli.</p>';});
   }
-  avvio();
+  dalLink().then(avvio);
 })();
 </script>
 </section>
