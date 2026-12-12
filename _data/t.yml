@@ -23,6 +23,7 @@ it:
   italia: "Riccione RN, Italia"
   piva: "P.IVA 04615660406"
   scrivi: Scrivi
+  patto: Patto di relazione
   vedi_profilo: Vedi il profilo
   altro: altro
   leggi: Leggi
@@ -125,6 +126,7 @@ en:
   italia: "Riccione RN, Italy"
   piva: "VAT no. IT04615660406"
   scrivi: Write
+  patto: Relationship Pact
   vedi_profilo: View profile
   altro: more
   leggi: Read
