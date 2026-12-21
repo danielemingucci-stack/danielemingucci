@@ -40,6 +40,26 @@ a[style*="height: 620px"]:hover svg{opacity:1}
   div[style*="height: 640px"]>*{min-height:240px}
 }
 @media (prefers-reduced-motion:reduce){a img{transition:none}a:hover img{transform:none}}
+
+.nt-co{flex:1 1 100%;margin:6px 0 0 264px}
+@media (max-width:640px){.nt-co{margin-left:0}}
+.nt-co summary{display:inline-block;list-style:none;cursor:pointer;padding:10px 0;border-bottom:1px solid #121212;color:#121212;font-size:13px;letter-spacing:.18em;text-transform:uppercase}
+.nt-co summary::-webkit-details-marker{display:none}
+.nt-co[open] summary{border-bottom-color:#B8925A}
+.nt-co form{max-width:640px;margin:24px 0 8px}
+.nt-co .nt-intro{margin:0 0 24px;font-size:15px;line-height:1.7;color:#57564F}
+.nt-co .nt-riga{display:flex;flex-wrap:wrap;gap:0 32px}
+.nt-co .nt-riga label,.nt-co .nt-msg{flex:1 1 220px;min-width:0;margin:0 0 24px;display:block}
+.nt-co .nt-riga span,.nt-co .nt-msg span{display:block;margin:0 0 4px;font-size:12px;letter-spacing:.24em;text-transform:uppercase;color:#57564F}
+.nt-co input[type=text],.nt-co input[type=email],.nt-co textarea{width:100%;box-sizing:border-box;padding:10px 0;border:0;border-bottom:1px solid #A3A29E;border-radius:0;background:transparent;color:#121212;font:400 16px Jost,sans-serif;resize:vertical}
+.nt-co input:focus,.nt-co textarea:focus{outline:none;border-bottom-color:#B8925A}
+.nt-co [aria-invalid=true]{border-bottom-color:#B3261E}
+.nt-co .nt-spunta{display:flex;gap:10px;align-items:flex-start;margin:0 0 14px;font-size:14px;line-height:1.6;color:#57564F}
+.nt-co .nt-spunta input{margin-top:4px;accent-color:#121212}
+.nt-co .nt-spunta a{color:inherit}
+.nt-co .nt-esca{position:absolute;left:-9999px}
+.nt-co button{margin-top:12px;padding:14px 28px;border:1px solid #121212;background:#121212;color:#fff;font:500 13px Jost,sans-serif;letter-spacing:.18em;text-transform:uppercase;cursor:pointer}
+.nt-co .nt-esito{min-height:1.6em;margin:14px 0 0;font-size:14px;color:#57564F}
 </style>
 {% include canonico.html %}
 {% include statistiche.html %}
@@ -77,7 +97,20 @@ a[style*="height: 620px"]:hover svg{opacity:1}
       <li style="display: flex; flex-wrap: wrap; gap: 4px 24px; align-items: baseline; padding: 18px 0; border-top: 1px solid #D9D8D2"><a href="https://too.news" style="flex: 0 0 240px; font-family: 'Cormorant Garamond', serif; font-weight: 400; font-size: 30px; color: #121212; text-decoration: none">too.news</a><span style="flex: 1 1 320px; font-size: 15px; line-height: 1.65; color: #57564F">if you want to read the news from more than one point of view</span></li>
       <li style="display: flex; flex-wrap: wrap; gap: 4px 24px; align-items: baseline; padding: 18px 0; border-top: 1px solid #D9D8D2"><a href="/wildflowr.html#en" style="flex: 0 0 240px; font-family: 'Cormorant Garamond', serif; font-weight: 400; font-size: 30px; color: #121212; text-decoration: none">Wildflowr</a><span style="flex: 1 1 320px; font-size: 15px; line-height: 1.65; color: #57564F">if you want your work in one place</span></li>
       <li style="display: flex; flex-wrap: wrap; gap: 4px 24px; align-items: baseline; padding: 18px 0; border-top: 1px solid #D9D8D2"><a href="/free-linkable-profile/en.html" style="flex: 0 0 240px; font-family: 'Cormorant Garamond', serif; font-weight: 400; font-size: 30px; color: #121212; text-decoration: none">Free Linkable Profile</a><span style="flex: 1 1 320px; font-size: 15px; line-height: 1.65; color: #57564F">if you want a profile of your own, attached to your site</span></li>
-      <li style="display: flex; flex-wrap: wrap; gap: 4px 24px; align-items: baseline; padding: 18px 0; border-top: 1px solid #D9D8D2"><a href="https://www.mng-crea.com/progetti/not-italian.html" style="flex: 0 0 240px; font-family: 'Cormorant Garamond', serif; font-weight: 400; font-size: 30px; color: #121212; text-decoration: none">NOT ITALIAN</a><span style="flex: 1 1 320px; font-size: 15px; line-height: 1.65; color: #57564F">if you want to know whether it's really Italian</span></li>
+      <li style="display: flex; flex-wrap: wrap; gap: 4px 24px; align-items: baseline; padding: 18px 0; border-top: 1px solid #D9D8D2"><a href="https://www.mng-crea.com/progetti/not-italian.html" style="flex: 0 0 240px; font-family: 'Cormorant Garamond', serif; font-weight: 400; font-size: 30px; color: #121212; text-decoration: none">NOT ITALIAN</a><span style="flex: 1 1 320px; font-size: 15px; line-height: 1.65; color: #57564F">if you want to know whether it's really Italian</span><details class="nt-co" id="not-italian-co-creazione"><summary>Join the co-creation →</summary>
+        <form id="nt-form" novalidate data-key="{{ site.contatti.web3forms_key }}">
+          <p class="nt-intro">From a photo of the label, NOT ITALIAN tells you what isn't Italian. The tool is meant for associations and consortia, with one shared register. Whoever joins the co-creation comes in under the Relationship Pact.</p>
+          <div class="nt-riga"><label><span>Full name</span><input name="nome" type="text" autocomplete="name" required></label>
+          <label><span>Association or consortium</span><input name="ente" type="text" autocomplete="organization" required></label></div>
+          <div class="nt-riga"><label><span>Email</span><input name="email" type="email" inputmode="email" autocomplete="email" required></label></div>
+          <label class="nt-msg"><span>How you'd like to take part</span><textarea name="messaggio" rows="3"></textarea></label>
+          <label class="nt-spunta"><input type="checkbox" name="patto" required><span>I accept the <a href="/en/patto-di-relazione/1/" target="_blank" rel="license">Relationship Pact</a></span></label>
+          <p class="nt-spunta" style="margin-left:0"><span>Your details are only used to get back to you about this. <a href="/en/privacy/">Privacy</a></span></p>
+          <label class="nt-esca" aria-hidden="true">Do not fill in <input type="text" name="sito" tabindex="-1" autocomplete="off"></label>
+          <button type="submit">Send</button>
+          <p class="nt-esito" role="status" aria-live="polite"></p>
+        </form>
+      </details></li>
       <li style="display: flex; flex-wrap: wrap; gap: 4px 24px; align-items: baseline; padding: 18px 0; border-top: 1px solid #D9D8D2"><a href="https://www.tennisbestranking.com" style="flex: 0 0 240px; font-family: 'Cormorant Garamond', serif; font-weight: 400; font-size: 30px; color: #121212; text-decoration: none">Tennis Best Ranking</a><span style="flex: 1 1 320px; font-size: 15px; line-height: 1.65; color: #57564F">if you love tennis and want to see it from new points of view</span></li>
     </ul>
     <p style="margin: 40px 0 0; max-width: 640px; font-size: 17px; line-height: 1.75; font-family: 'Cormorant Garamond', serif; font-weight: 400; font-style: italic; font-size: 24px; line-height: 1.5">A thought under construction. In future, a book, continuing from Attitude.</p>
@@ -170,5 +203,27 @@ a[style*="height: 620px"]:hover svg{opacity:1}
 </footer>
 
 </div>
+<script>
+(function(){
+  var f=document.getElementById('nt-form'); if(!f) return;
+  var out=f.querySelector('.nt-esito'), KEY=f.dataset.key;
+  function v(n){return (f.elements[n].value||'').trim();}
+  if(location.hash==='#not-italian-co-creazione') f.parentNode.open=true;
+  f.addEventListener('submit',function(ev){
+    ev.preventDefault(); if(v('sito')) return;
+    var ok=true;
+    ['nome','ente','email'].forEach(function(n){var b=v(n)&&(n!=='email'||/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v(n)));f.elements[n].setAttribute('aria-invalid',b?'false':'true');if(!b)ok=false;});
+    if(!ok){out.textContent='Please fill in name, email and association.';return;}
+    if(!f.elements.patto.checked){out.textContent='To take part you need to accept the Relationship Pact.';return;}
+    var oggetto='NOT ITALIAN — co-creation: '+v('ente');
+    var corpo='Name: '+v('nome')+'\nAssociation or consortium: '+v('ente')+'\nEmail: '+v('email')+'\nMessage: '+v('messaggio')+'\n\nRelationship Pact accepted: version 1 (/en/patto-di-relazione/1/)\n'+new Date().toISOString();
+    if(!KEY){location.href='mailto:'+['dacco','mng-crea.com'].join('@')+'?subject='+encodeURIComponent(oggetto)+'&body='+encodeURIComponent(corpo);return;}
+    out.textContent='Sending…';
+    fetch('https://api.web3forms.com/submit',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify({access_key:KEY,subject:oggetto,from_name:v('nome'),name:v('nome'),email:v('email'),message:corpo})})
+    .then(function(r){return r.json();}).then(function(j){out.textContent=j.success?'Received, thank you. I\'ll be in touch soon.':'Something went wrong. Please try again.';if(j.success)f.reset();})
+    .catch(function(){out.textContent='Something went wrong. Please try again.';});
+  });
+})();
+</script>
 </body>
 </html>
