@@ -2,7 +2,7 @@
 Gira su GitHub Actions ogni ora. Si ferma al primo post gia' presente nel sito.
 Correzioni: se uno degli ultimi post viene modificato su Tumblr, la modifica arriva anche sul sito,
 ma solo se quel post non e' stato corretto a mano sul sito (lo dice l'impronta "tumblr_hash")."""
-import json,re,html,unicodedata,datetime,os,glob,urllib.request,hashlib
+import json,re,html,unicodedata,datetime,os,glob,urllib.request,urllib.error,hashlib,sys,time
 BLOG="https://dacco1971.tumblr.com"
 POSTS=os.path.join(os.path.dirname(__file__),"..","_posts")
 def slugify(s):
@@ -25,8 +25,20 @@ def clean(b):
 def impronta(title,body): return hashlib.sha1((title+"\n"+body).encode("utf-8")).hexdigest()[:12]
 
 def fetch(start):
+    # Tumblr ogni tanto risponde 429 (troppe richieste) o 5xx: si aspetta e si riprova.
+    # Se continua, si salta il giro senza errore: il passaggio dell'ora dopo recupera tutto.
     req=urllib.request.Request(f"{BLOG}/api/read/json?num=50&start={start}",headers={"User-Agent":"danielemingucci.com sync"})
-    t=urllib.request.urlopen(req,timeout=60).read().decode("utf-8")
+    for prova in range(4):
+        try:
+            t=urllib.request.urlopen(req,timeout=60).read().decode("utf-8"); break
+        except urllib.error.HTTPError as e:
+            if e.code!=429 and e.code<500: raise
+            if prova==3:
+                print(f"::warning::Tumblr risponde {e.code}: salto questo giro, riprovo al prossimo.")
+                sys.exit(0)
+            try: attesa=min(int(e.headers.get("Retry-After") or 0),120)
+            except ValueError: attesa=0
+            time.sleep(attesa or (20,60,120)[prova])
     t=re.sub(r"^var tumblr_api_read = ","",t).rstrip().rstrip(";")
     return json.loads(t)["posts"]
 def slim(p):
