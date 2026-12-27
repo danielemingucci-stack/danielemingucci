@@ -43,6 +43,7 @@ a[style*="height: 620px"]:hover svg{opacity:1}
 
 .nt-co{flex:1 1 100%;margin:6px 0 0 264px}
 @media (max-width:640px){.nt-co{margin-left:0}}
+.nt-co.porto-acc{flex:0 0 auto;margin:0}
 .nt-co summary{display:inline-block;list-style:none;cursor:pointer;padding:10px 0;border-bottom:1px solid #121212;color:#121212;font-size:13px;letter-spacing:.18em;text-transform:uppercase}
 .nt-co summary::-webkit-details-marker{display:none}
 .nt-co[open] summary{border-bottom-color:#B8925A}
@@ -178,6 +179,18 @@ a[style*="height: 620px"]:hover svg{opacity:1}
         <img loading="lazy" src="img/porto-riccione.jpg" alt="" style="width: 100%; height: 260px; object-fit: cover; filter: grayscale(1) contrast(1.05)">
         <h3 style="margin: 0; font-family: 'Cormorant Garamond', serif; font-weight: 400; font-size: 30px">Porto di Riccione</h3>
         <p style="margin: 0; font-size: 15px; line-height: 1.65; color: #57564F">Un porto per grandi imbarcazioni nel cuore della città, unico sull'Adriatico.</p>
+        <p style="margin: 0; font-size: 12px; letter-spacing: 0.24em; text-transform: uppercase; color: #57564F">Piattaforma in costruzione</p>
+        <details class="nt-co porto-acc" id="porto-accesso"><summary>Accesso provvisorio e riservato →</summary>
+          <form id="porto-form" novalidate data-key="{{ site.contatti.web3forms_key }}">
+            <div class="nt-riga"><label><span>Nome e cognome</span><input name="nome" type="text" autocomplete="name" required></label>
+            <label><span>Email</span><input name="email" type="email" inputmode="email" autocomplete="email" required></label></div>
+            <label class="nt-spunta"><input type="checkbox" name="patto" required><span>Accetto il <a href="/patto-di-relazione/1/" target="_blank" rel="license">Patto di relazione</a></span></label>
+            <p class="nt-spunta"><span>I dati servono solo per l’accesso. <a href="/privacy/">Privacy</a></span></p>
+            <label class="nt-esca" aria-hidden="true">Non compilare <input type="text" name="sito" tabindex="-1" autocomplete="off"></label>
+            <button type="submit">Richiedi accesso</button>
+            <p class="nt-esito" role="status" aria-live="polite"></p>
+          </form>
+        </details>
       </div>
       <div style="flex: 1 1 300px; min-width: 0; display: flex; flex-direction: column; gap: 14px">
         <img loading="lazy" src="img/kerga.jpg" alt="" style="width: 100%; height: 260px; object-fit: cover; filter: grayscale(1) contrast(1.05)">
@@ -233,6 +246,29 @@ a[style*="height: 620px"]:hover svg{opacity:1}
     fetch('https://api.web3forms.com/submit',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify({access_key:KEY,subject:oggetto,from_name:v('nome'),name:v('nome'),email:v('email'),message:corpo})})
     .then(function(r){return r.json();}).then(function(j){out.textContent=j.success?'Ricevuto, grazie. Ti scrivo presto.':'Qualcosa non ha funzionato. Riprova.';if(j.success)f.reset();})
     .catch(function(){out.textContent='Qualcosa non ha funzionato. Riprova.';});
+  });
+})();
+</script>
+<script>
+(function(){
+  var f=document.getElementById('porto-form'); if(!f) return;
+  var out=f.querySelector('.nt-esito'), KEY=f.dataset.key;
+  var T={"err": "Completa nome ed email.", "errp": "Per entrare serve accettare il Patto di relazione.", "w": "Invio in corso…", "ok": "Ricevuto, grazie. Ti scrivo presto.", "ko": "Qualcosa non ha funzionato. Riprova."};
+  function v(n){return (f.elements[n].value||'').trim();}
+  if(location.hash==='#porto-accesso') f.parentNode.open=true;
+  f.addEventListener('submit',function(ev){
+    ev.preventDefault(); if(v('sito')) return;
+    var ok=true;
+    ['nome','email'].forEach(function(n){var b=v(n)&&(n!=='email'||/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v(n)));f.elements[n].setAttribute('aria-invalid',b?'false':'true');if(!b)ok=false;});
+    if(!ok){out.textContent=T.err;return;}
+    if(!f.elements.patto.checked){out.textContent=T.errp;return;}
+    var oggetto='Porto di Riccione — richiesta di accesso: '+v('nome');
+    var corpo='Nome: '+v('nome')+'\nEmail: '+v('email')+'\n\nPatto di relazione accettato: versione 1 (/patto-di-relazione/1/)\n'+new Date().toISOString();
+    if(!KEY){location.href='mailto:'+['dacco','mng-crea.com'].join('@')+'?subject='+encodeURIComponent(oggetto)+'&body='+encodeURIComponent(corpo);return;}
+    out.textContent=T.w;
+    fetch('https://api.web3forms.com/submit',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify({access_key:KEY,subject:oggetto,from_name:v('nome'),name:v('nome'),email:v('email'),message:corpo})})
+    .then(function(r){return r.json();}).then(function(j){out.textContent=j.success?T.ok:T.ko;if(j.success)f.reset();})
+    .catch(function(){out.textContent=T.ko;});
   });
 })();
 </script>
