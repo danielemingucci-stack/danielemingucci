@@ -19,6 +19,10 @@ SAME = {"Daniele Mingucci", "Daniele", "Mingucci", "Stramba", "Traspality", "Boo
         "{{ ultimo.title | escape }}", "{% include contatto.html %}", "{{ post.title | escape }}", "far west", "IT", "EN", "English", "Italiano"}
 
 EN = {
+    "Storie di nuova generazione": "Stories of a new generation",
+    "Progetto di bottega narrativa": "A storytelling workshop project",
+    "Un collettivo aperto per iniziare a immaginare e raccontare. Coi ragazzi.": "An open collective to start imagining and telling stories. With the kids.",
+    "Entra in bottega": "Step into the workshop",
     "Daniele Mingucci — inventore, imprenditore, autore. Stramba, Traspality, Books121, Capital Units, MNG-crea, scritti e romanzi.":
         "Daniele Mingucci — inventor, entrepreneur, author. Stramba, Traspality, Books121, Capital Units, MNG-crea, writings and novels.",
     "Mondi": "Worlds", "Acqua": "Water", "Terra": "Earth", "Aria": "Air", "Fuoco": "Fire",

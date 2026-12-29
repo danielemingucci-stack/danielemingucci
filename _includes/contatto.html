@@ -1,5 +1,5 @@
 {%- include lingua.html -%}
-<section id="contatto" aria-label="{{ t.ct_titolo }}" class="ct">
+<section id="contatto" aria-label="{{ include.titolo | default: t.ct_titolo }}" class="ct">
 <style>
 .ct{background:#121212;color:#F7F7F5;border-top:1px solid #2A2A28}
 .ct-in{max-width:1360px;margin:0 auto;padding:96px 24px 88px;display:flex;flex-wrap:wrap;gap:56px 80px}
@@ -30,15 +30,19 @@
 </style>
 <div class="ct-in">
   <div class="ct-testo">
-    <h2>{{ t.ct_titolo }}</h2>
-    <p>{{ t.ct_intro }}</p>
+    <h2>{{ include.titolo | default: t.ct_titolo }}</h2>
+    <p>{{ include.intro | default: t.ct_intro }}</p>
+    {%- if include.invito %}
+    <p>{{ include.invito }}</p>
+    {%- endif %}
   </div>
-  <form id="ct-form" novalidate data-key="{{ site.contatti.web3forms_key }}" data-oggetto="{{ t.ct_oggetto }}" data-invio="{{ t.ct_invio }}" data-ok="{{ t.ct_ok }}" data-errore="{{ t.ct_errore }}" data-posta="{{ t.ct_posta }}" data-invia="{{ t.ct_invia }}" data-motivo="{{ t.ct_motivo }}" data-nome="{{ t.ct_nome }}" data-messaggio="{{ t.ct_messaggio }}">
+  <form id="ct-form" novalidate data-key="{{ site.contatti.web3forms_key }}" data-oggetto="{{ include.oggetto | default: t.ct_oggetto }}" data-invio="{{ t.ct_invio }}" data-ok="{{ t.ct_ok }}" data-errore="{{ t.ct_errore }}" data-posta="{{ t.ct_posta }}" data-invia="{{ t.ct_invia }}" data-motivo="{{ t.ct_motivo }}" data-nome="{{ t.ct_nome }}" data-messaggio="{{ t.ct_messaggio }}">
     <div class="riga">
       <div class="campo"><label class="et" for="ct-nome">{{ t.ct_nome }}</label><input type="text" id="ct-nome" name="nome" autocomplete="given-name" required></div>
       <div class="campo"><label class="et" for="ct-cognome">{{ t.ct_cognome }}</label><input type="text" id="ct-cognome" name="cognome" autocomplete="family-name" required></div>
     </div>
     <div class="campo"><label class="et" for="ct-email">{{ t.ct_email }}</label><input type="email" id="ct-email" name="email" autocomplete="email" inputmode="email" required></div>
+    {%- unless include.senza_motivi %}
     <fieldset>
       <legend>{{ t.ct_motivo }}</legend>
       <div class="motivi">
@@ -47,6 +51,7 @@
         {%- endfor %}
       </div>
     </fieldset>
+    {%- endunless %}
     <div class="campo"><label class="et" for="ct-messaggio">{{ t.ct_messaggio }}</label><textarea id="ct-messaggio" name="messaggio" required></textarea></div>
     <div class="esca" aria-hidden="true"><label>Non compilare <input type="text" name="sito" tabindex="-1" autocomplete="off"></label></div>
     <button type="submit">{{ t.ct_invia }}</button>
