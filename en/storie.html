@@ -44,6 +44,9 @@ dt{font-size:12px;font-weight:500;letter-spacing:.24em;text-transform:uppercase}
 dd{margin:6px 0 0;font-size:17px}
 .titoletto{margin-top:64px;font-style:italic}
 .griglia{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:32px;margin-top:40px}
+.quattro{grid-template-columns:1fr}
+@media (min-width:700px){.quattro{grid-template-columns:repeat(2,1fr)}}
+@media (min-width:1100px){.quattro{grid-template-columns:repeat(4,1fr)}}
 .carta{border-top:1px solid #B8925A;padding-top:20px}
 .carta p{margin:10px 0 0;font-size:17px}
 .carta p::first-letter,.passi p::first-letter,dd::first-letter{text-transform:uppercase}
@@ -113,6 +116,7 @@ dd{margin:6px 0 0;font-size:17px}
   <p class="occhiello">The protagonists</p>
   <h2>The kids and me: they already have the rhythm</h2>
   <p class="intro">At fifteen they can take a plot apart, and they recognise what a story really needs.</p>
+  <p class="intro">For the kids, video games are not a pastime but worlds: the living place where a story is not something done to you, it is somewhere you live.</p>
   <div class="griglia tre">
       <div class="carta"><h3>Instinct</h3><p>they sense the moment of the plot twist.</p></div>
       <div class="carta"><h3>Refusal</h3><p>they run from the school lesson.</p></div>
@@ -152,10 +156,11 @@ dd{margin:6px 0 0;font-size:17px}
 <section class="chiara"><div class="s">
   <p class="occhiello">The showcase</p>
   <h2>Where the stories live</h2>
-  <div class="griglia tre">
+  <div class="griglia quattro">
       <div class="carta"><h3>Short films and YouTube</h3><p>visual tales a few minutes long.</p></div>
       <div class="carta"><h3>Story radio</h3><p>spoken stories set to music.</p></div>
       <div class="carta"><h3>Shared archive</h3><p>a site for collective worlds.</p></div>
+      <div class="carta"><h3>Video games and playable worlds</h3><p>interactive stories, forking paths, lore and small universes to explore.</p></div>
     </div>
 </div></section>
 

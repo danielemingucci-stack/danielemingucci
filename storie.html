@@ -44,6 +44,9 @@ dt{font-size:12px;font-weight:500;letter-spacing:.24em;text-transform:uppercase}
 dd{margin:6px 0 0;font-size:17px}
 .titoletto{margin-top:64px;font-style:italic}
 .griglia{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:32px;margin-top:40px}
+.quattro{grid-template-columns:1fr}
+@media (min-width:700px){.quattro{grid-template-columns:repeat(2,1fr)}}
+@media (min-width:1100px){.quattro{grid-template-columns:repeat(4,1fr)}}
 .carta{border-top:1px solid #B8925A;padding-top:20px}
 .carta p{margin:10px 0 0;font-size:17px}
 .carta p::first-letter,.passi p::first-letter,dd::first-letter{text-transform:uppercase}
@@ -113,6 +116,7 @@ dd{margin:6px 0 0;font-size:17px}
   <p class="occhiello">I protagonisti</p>
   <h2>Io e i ragazzi, che hanno già il ritmo</h2>
   <p class="intro">A quindici anni sanno smontare una trama e riconoscono quel che serve davvero a una storia.</p>
+  <p class="intro">Per i ragazzi i videogame non sono un passatempo, ma mondi: il luogo vivo in cui una storia non si subisce, si abita.</p>
   <div class="griglia tre">
       <div class="carta"><h3>Istinto</h3><p>percepiscono l’attimo del colpo di scena.</p></div>
       <div class="carta"><h3>Rifiuto</h3><p>fuggono dalla lezione scolastica.</p></div>
@@ -152,10 +156,11 @@ dd{margin:6px 0 0;font-size:17px}
 <section class="chiara"><div class="s">
   <p class="occhiello">La vetrina</p>
   <h2>Dove vivono le storie</h2>
-  <div class="griglia tre">
+  <div class="griglia quattro">
       <div class="carta"><h3>Micro-film e YouTube</h3><p>racconti visivi di pochi minuti.</p></div>
       <div class="carta"><h3>Radio narrativa</h3><p>storie vocali accompagnate da musica.</p></div>
       <div class="carta"><h3>Archivio condiviso</h3><p>un sito per mondi collettivi.</p></div>
+      <div class="carta"><h3>Videogame e mondi giocabili</h3><p>storie interattive, bivi, lore e piccoli universi da esplorare.</p></div>
     </div>
 </div></section>
 
