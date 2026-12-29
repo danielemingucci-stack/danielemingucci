@@ -165,37 +165,34 @@ footer{padding-top:3rem;font:.85rem var(--type);color:var(--muted)}
   .round:hover .stamp{transform:rotate(-8deg) scale(1.05)}
 }
 
-.site-head{max-width:46rem;margin:0 auto;padding-top:1.4rem;display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap}
-.site-head .logo img{height:44px;width:auto;display:block}
-.site-head nav{display:flex;gap:1.2rem;flex-wrap:wrap}
-.site-head nav a{color:var(--purple);text-decoration:none;font:600 1rem 'Jost',sans-serif}
-.site-head nav a:hover{text-decoration:underline}
-  .site-footer{ background:#fff; border-top:1px solid #e6e1d2; padding:2.4em 4%; display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:1.6em; max-width:1320px; margin:0 auto; }
-  .footer-menu{ display:flex; flex-wrap:wrap; gap:1.6em; list-style:none; margin:0; padding:0; }
-  .footer-menu li{ margin-right:1.6em; } .footer-menu li:last-child{ margin-right:0; }
-  .footer-menu a{ color:var(--purple); text-decoration:none; font-weight:600; font-family:'Jost',sans-serif; font-size:1rem; }
-  .footer-menu a:hover{ text-decoration:underline; }
-  .footer-social{ display:flex; gap:1em; align-items:center; }
-  .footer-social a{ color:var(--purple); display:flex; }
-  .footer-social svg{ width:22px; height:22px; fill:currentColor; }
-  .footer-social a:hover{ color:#cc3922; }
-  .footer-legal{ width:100%; text-align:center; font-size:.78rem; color:#777; border-top:1px solid #eee; margin-top:.4em; padding-top:1.2em; }
-  .footer-legal a{ color:#777; }
 
-.site-footer{margin-top:3rem;font-family:'Jost',sans-serif}
 </style>
 
+<link rel="stylesheet" href="/fonts/principale.css">
+<style>
+/* menu e piede di danielemingucci.com */
+body{margin:0}
+.sito-testa,.sito-piede{margin-inline:calc(-1 * max(16px,env(safe-area-inset-left,0px)));font-family:Jost,sans-serif;font-size:16px;line-height:normal}
+.sito-piede{margin-top:4rem;margin-bottom:-4rem}
+.sito-piede footer{padding:0;font:inherit}
+@media (max-width:440px){.sito-testa nav a[aria-label],.sito-testa nav a[data-menu]{padding-left:3px !important;padding-right:3px !important}.sito-testa nav a[data-menu],.sito-testa nav a[data-lingua]{margin-left:2px !important;letter-spacing:.14em !important}.sito-testa nav a[data-lingua]{padding-left:8px !important;padding-right:4px !important}.sito-testa nav a[aria-label] span{letter-spacing:.06em !important}}
+</style>
 </head>
 <body>
-<header class="site-head">
-  <a class="logo" href="https://www.mng-crea.com" title="mng-crea.com"><img src="/ringphone/img/logo.png" alt="mng crea"></a>
-  <nav aria-label="Menu">
-    <a href="https://dacco1971.tumblr.com">blog</a>
-    <a href="https://www.mng-crea.com/progetti.html">progetti</a>
-    <a href="https://www.mng-crea.com/scrittura.html">scrittura</a>
-    <a href="https://www.mng-crea.com/ai.html">AI</a>
+<div class="sito-testa">
+<header style="max-width: 1360px; margin: 0 auto; padding: 28px 24px; display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 16px">
+  <a href="/" style="text-decoration: none; color: #121212; font-family: 'Cormorant Garamond', serif; font-size: 26px; font-weight: 500; letter-spacing: 0.02em">Daniele Mingucci</a>
+  <nav aria-label="Mondi" style="display: flex; flex-wrap: wrap; gap: 4px 6px; align-items: center">
+    <a href="/acqua.html" style="display: flex; flex-direction: column; align-items: center; padding: 10px 8px; text-decoration: none; color: #57564F" aria-label="Acqua"><svg aria-hidden="true" viewBox="0 0 100 100" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" style="display: block; "><polygon points="10,18 90,18 50,88" vector-effect="non-scaling-stroke"></polygon></svg><span aria-hidden="true" style="display: block; margin-top: 5px; font-size: 9px; line-height: 1; letter-spacing: 0.2em; text-transform: uppercase; text-align: center">Acqua</span></a>
+    <a href="/terra.html" style="display: flex; flex-direction: column; align-items: center; padding: 10px 8px; text-decoration: none; color: #121212; box-shadow: inset 0 -1px 0 #B8925A" aria-label="Terra"><svg aria-hidden="true" viewBox="0 0 100 100" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" style="display: block; "><polygon points="10,18 90,18 50,88" vector-effect="non-scaling-stroke"></polygon><line x1="23.7" y1="42" x2="76.3" y2="42" vector-effect="non-scaling-stroke"></line></svg><span aria-hidden="true" style="display: block; margin-top: 5px; font-size: 9px; line-height: 1; letter-spacing: 0.2em; text-transform: uppercase; text-align: center">Terra</span></a>
+    <a href="/aria.html" style="display: flex; flex-direction: column; align-items: center; padding: 10px 8px; text-decoration: none; color: #57564F" aria-label="Aria"><svg aria-hidden="true" viewBox="0 0 100 100" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" style="display: block; "><polygon points="50,12 90,82 10,82" vector-effect="non-scaling-stroke"></polygon><line x1="23.7" y1="58" x2="76.3" y2="58" vector-effect="non-scaling-stroke"></line></svg><span aria-hidden="true" style="display: block; margin-top: 5px; font-size: 9px; line-height: 1; letter-spacing: 0.2em; text-transform: uppercase; text-align: center">Aria</span></a>
+    <a href="/fuoco.html" style="display: flex; flex-direction: column; align-items: center; padding: 10px 8px; text-decoration: none; color: #57564F" aria-label="Fuoco"><svg aria-hidden="true" viewBox="0 0 100 100" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" style="display: block; "><polygon points="50,12 90,82 10,82" vector-effect="non-scaling-stroke"></polygon></svg><span aria-hidden="true" style="display: block; margin-top: 5px; font-size: 9px; line-height: 1; letter-spacing: 0.2em; text-transform: uppercase; text-align: center">Fuoco</span></a>
+    <a href="/quinto.html" style="display: flex; flex-direction: column; align-items: center; padding: 10px 8px; text-decoration: none; color: #57564F" aria-label="Il quinto elemento"><svg aria-hidden="true" viewBox="0 0 100 100" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" style="display: block; "><circle cx="38" cy="50" r="24" vector-effect="non-scaling-stroke"></circle><circle cx="62" cy="50" r="24" vector-effect="non-scaling-stroke"></circle></svg><span aria-hidden="true" style="display: block; margin-top: 5px; font-size: 9px; line-height: 1; letter-spacing: 0.2em; text-transform: uppercase; text-align: center">…</span></a>
+  <a href="/curriculum/" data-menu style="padding: 12px 10px; margin-left: 6px; text-decoration: none; color: #57564F; font-size: 12px; letter-spacing: 0.2em; text-transform: uppercase">Profilo</a>
+  <a href="/en/terra.html" data-lingua hreflang="en" lang="en" aria-label="English" style="padding: 12px 10px; margin-left: 6px; text-decoration: none; color: #57564F; font-size: 12px; letter-spacing: 0.2em; text-transform: uppercase">EN</a>
   </nav>
 </header>
+</div>
 <div class="wrap">
 
 <header class="hero">
@@ -516,19 +513,14 @@ footer{padding-top:3rem;font:.85rem var(--type);color:var(--muted)}
 })();
 </script>
 
-<footer class="site-footer">
-  <ul class="footer-menu">
-    <li><a href="https://dacco1971.tumblr.com">blog</a></li>
-    <li><a href="https://www.mng-crea.com/progetti.html">progetti</a></li>
-    <li><a href="https://www.mng-crea.com/scrittura.html">scrittura</a></li>
-    <li><a href="https://www.mng-crea.com/ai.html">AI</a></li>
-  </ul>
-  <div class="footer-social">
-    <a href="https://www.linkedin.com/in/daniele-mingucci-a2074868/" target="_blank" rel="noopener" aria-label="LinkedIn" title="LinkedIn"><svg viewBox="0 0 24 24"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9h4v12H3zM9 9h3.8v1.7h.05c.53-1 1.83-2.05 3.77-2.05C20.9 8.65 22 11 22 14.1V21h-4v-6.1c0-1.45-.03-3.3-2.02-3.3-2.02 0-2.33 1.58-2.33 3.2V21H9z"/></svg></a>
-    <a href="https://dacco1971.tumblr.com" aria-label="Tumblr"><svg viewBox="0 0 24 24"><path d="M14.5 3v4.2h4V11h-4v5.2c0 1.5.75 2 1.9 2 .7 0 1.4-.15 2-.4l.6 3.3c-.85.4-2.1.7-3.4.7-3.3 0-5.1-1.9-5.1-5.2V11H8v-3.6c2.4-.6 3.7-2.6 4-4.4h2.5z"/></svg></a>
+<div class="sito-piede">
+<footer style="background: #121212">
+  <div style="max-width: 1360px; margin: 0 auto; padding: 32px 24px 40px; display: flex; flex-wrap: wrap; gap: 8px 24px; justify-content: space-between; font-size: 12px; color: #A3A29E; border-top: 1px solid #2A2A28">
+    <a href="mailto:dacco@mng-crea.com" style="padding: 10px 0; color: #A3A29E">dacco@mng-crea.com</a>
+    <p style="margin: 0; padding: 10px 0">© 2026 MNG-Crea · Riccione RN, Italia · P.IVA 04615660406 · <a href="/patto-di-relazione/" style="color: inherit; text-decoration: none">Patto di relazione</a> · <a href="/scrivi/" rel="nofollow" style="color: inherit; text-decoration: none">Scrivi</a> · <a href="/privacy/" style="color: inherit; text-decoration: none">Privacy</a></p>
   </div>
-  <p class="footer-legal">© 2026 MNG-Crea - RICCIONE RN | ITALY · P.IVA 04615660406 · <a href="/privacy/">Privacy</a></p>
 </footer>
+</div>
 
 </body>
 </html>
